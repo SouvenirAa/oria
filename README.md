@@ -50,11 +50,13 @@ sh start.sh
 
 ## 完整数据集
 
-首次运行从 Git 的 `origin` 识别 GitHub 仓库，下载约 **4.68 GiB** 的四个分卷。建议 Docker 存储位置预留至少 20 GiB 空间。安装器按[随代码固定的清单](scripts/dataset/manifest.json)校验 SHA-256，创建独立 PostgreSQL 数据库并导入 46 张表的业务数据，恢复商品图片、687 份知识文档和 19,553 个知识片段，向 Qdrant 写入 49,315 个已有向量。首次安装可能需要数分钟，可另开终端运行 `docker logs -f oria-full-init-1` 查看进度。
+首次启动完整版时，安装器优先从 [GitHub Releases](https://github.com/SouvenirAa/oria/releases/tag/dataset-v1) 下载四个 ZIP，共约 **4.68 GiB**。下载失败或校验不通过时自动尝试[魔搭数据集](https://modelscope.cn/datasets/souvenirA/oria-dataset)。两个来源使用相同的[文件清单与 SHA-256](scripts/dataset/manifest.json)，只需下载一份。建议 Docker 存储位置预留至少 20 GiB 空间。
+
+校验通过后，安装器创建独立 PostgreSQL 数据库并导入 46 张表的业务数据，恢复商品图片、687 份知识文档和 19,553 个知识片段，向 Qdrant 写入 49,315 个已有向量。首次安装耗时取决于网速和磁盘速度，可另开终端运行 `docker logs -f oria-full-init-1` 查看进度。
 
 终端显示就绪后访问 [完整版](http://127.0.0.1:5182/)，可以直接[查询 Ryzen 5 8500G](http://127.0.0.1:5182/api/v1/products/resolve?query=Ryzen%205%208500G)。首次安装只有本机账户，没有预置对话。可以在[就绪接口](http://127.0.0.1:5182/api/health/ready)查看 `status` 和已发布的知识索引。价格来自历史快照，含估价。
 
-**下载 ZIP 源码或使用 Fork 时**，将下方的 `OWNER/REPO` 换为实际发布分卷的 GitHub 仓库。
+**下载 ZIP 源码后可直接启动**。脚本优先识别 Git 的 `origin`，未识别到 GitHub 仓库时使用 `SouvenirAa/oria`。如果使用 Fork，可将下方的 `OWNER/REPO` 换为发布了同一套分卷的仓库。
 
 ```powershell
 .\start.ps1 -Full -Repository OWNER/REPO
@@ -82,7 +84,14 @@ ORIA_DATASET_DIR="$HOME/Downloads/dataset-v1" sh start.sh full
 
 ### 使用 DeepSeek，只填一个 Key
 
-1. 首次启动后，体验版打开 `deploy/.env.demo`，完整版打开 `deploy/.env.full`。
+首次启动时脚本会自动创建配置文件并生成独立的数据库密码、访问令牌和加密密钥。**无需手动复制模板**，空模板会缺少这些凭据。
+
+| 版本 | 查看变量说明 | 在本机编辑 |
+| --- | --- | --- |
+| 体验版 | [体验版模板](deploy/.env.demo.example) | `deploy/.env.demo` |
+| 完整版 | [完整版模板](deploy/.env.full.example) | `deploy/.env.full` |
+
+1. 先按[快速启动](#快速启动)运行一次对应版本，再打开上表右栏的本机文件。
 2. 两版共用相同的变量名。找到第一行 `ORIA_DEMO_DEEPSEEK_KEY=`，在等号后填入自己的 Key，其余行保留。
 3. 保存后再次运行上面的启动命令，刷新网页，在输入框旁确认已选中 `deepseek-flash`。
 

@@ -4,7 +4,9 @@
 
 ## 版本对应关系
 
-源码内的 [manifest.json](../scripts/dataset/manifest.json) 固定版本 `dataset-v1`、四个 ZIP 的名称、大小、SHA-256、表行数和索引配置。Git 中只提交这份清单、安装脚本、迁移、策略与文档等源文件。四个分卷放在 GitHub Releases，保留各自的文件名，不需要拼接。GitHub [单附件要求小于 2 GiB](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases)，打包脚本每个分卷最多 1.5 GiB。
+源码内的 [manifest.json](../scripts/dataset/manifest.json) 固定版本 `dataset-v1`、四个 ZIP 的名称、大小、SHA-256、表行数和索引配置。Git 中只提交这份清单、安装脚本、迁移、策略与文档等源文件。四个分卷同时放在 [GitHub Releases](https://github.com/SouvenirAa/oria/releases/tag/dataset-v1) 和[魔搭](https://modelscope.cn/datasets/souvenirA/oria-dataset)，保留各自的文件名，不需要拼接。GitHub [单附件要求小于 2 GiB](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases)，打包脚本每个分卷最多 1.5 GiB。
+
+维护者在魔搭数据集根目录上传与 Release 相同的四个 ZIP、清单与数据声明，核对大小及 SHA-256，给该版本打上与清单一致的标签。两端均需验证匿名下载。安装器先尝试 GitHub，出现网络错误或校验失败时切换来源，后续分卷优先沿用上次成功的来源。本机分卷模式只读本地文件。
 
 | 部分 | 本版内容 |
 | --- | --- |

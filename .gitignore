@@ -8,6 +8,8 @@ __pycache__/
 .env
 .env.*
 !.env.example
+!/deploy/.env.demo.example
+!/deploy/.env.full.example
 /data/*
 !/data/manifests/
 /data/manifests/*

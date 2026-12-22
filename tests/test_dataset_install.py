@@ -3,6 +3,7 @@ from io import BytesIO
 import json
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, patch
+from urllib.error import HTTPError
 
 import pytest
 from pydantic import SecretStr
@@ -54,6 +55,51 @@ def test_reject_bad_input_before_loading(tmp_path):
         assets.ensure_assets(tmp_path, sample())
     op.assert_not_called()
     assert target.read_bytes() == b"abcdeg"
+
+
+def test_switch_source_resume_and_prefer_working_mirror(tmp_path):
+    data = sample()
+    data['assets'].append({**data['assets'][0], 'name': 'oria-dataset-v1-002.zip'})
+    truncated, resumed, normal = BytesIO(b'abc'), BytesIO(b'def'), BytesIO(b'abcdef')
+    truncated.status, resumed.status, normal.status = 200, 206, 200
+    resumed.headers = {'Content-Range': 'bytes 3-5/6'}
+    with patch.object(assets, 'urlopen', side_effect=[truncated, resumed, normal]) as op:
+        assets.ensure_assets(tmp_path, data, '')
+    first, second, third = [call.args[0] for call in op.call_args_list]
+    assert first.full_url.startswith('https://github.com/SouvenirAa/oria/releases/download/dataset-v1/')
+    assert second.full_url == ('https://modelscope.cn/api/v1/datasets/souvenirA/oria-dataset/repo'
+                               '?Revision=dataset-v1&FilePath=oria-dataset-v1-001.zip')
+    assert second.headers['Range'] == 'bytes=3-'
+    assert third.host == second.host
+    assert all(assets.valid_file(tmp_path / i['name'], i) for i in data['assets'])
+
+
+@pytest.mark.parametrize('bad', [HTTPError('https://github.com', 404, 'Not found', {}, None),
+                                 TimeoutError(), b'xxxxxx'])
+def test_unavailable_or_corrupt_source_falls_back(tmp_path, bad):
+    if isinstance(bad, bytes):
+        bad = BytesIO(bad)
+        bad.status = 200
+    good = BytesIO(b'abcdef')
+    good.status = 200
+    with patch.object(assets, 'urlopen', side_effect=[bad, good]) as op:
+        assets.ensure_assets(tmp_path, sample(), 'me/or')
+    assert op.call_args.args[0].host == 'modelscope.cn'
+    assert (tmp_path / 'oria-dataset-v1-001.zip').read_bytes() == b'abcdef'
+
+
+def test_local_permission_error_does_not_retry_another_source(tmp_path):
+    with patch.object(assets, 'urlopen', side_effect=PermissionError(13, 'Denied', 'file.zip.part')) as op:
+        with pytest.raises(PermissionError):
+            assets.ensure_assets(tmp_path, sample(), '')
+    op.assert_called_once()
+
+
+def test_neither_source_verified(tmp_path):
+    with patch.object(assets, 'urlopen', side_effect=TimeoutError()), patch.object(assets, 'sleep'):
+        with pytest.raises(ValueError, match='两个来源'):
+            assets.ensure_assets(tmp_path, sample(), '')
+    assert not list(tmp_path.glob('*.zip'))
 
 
 def test_publish_verified_files_only(tmp_path, monkeypatch):

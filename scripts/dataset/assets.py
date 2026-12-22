@@ -1,6 +1,7 @@
 """Download immutable public assets. Only trust the manifest in this checkout."""
 import hashlib
-from http.client import IncompleteRead
+import errno
+from http.client import HTTPException
 import json
 from pathlib import Path
 import re
@@ -9,6 +10,8 @@ from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 MANIFEST = Path(__file__).with_name('manifest.json')
+GITHUB = 'SouvenirAa/oria'
+MODELSCOPE = 'souvenirA/oria-dataset'
 
 
 def read_manifest():
@@ -43,18 +46,20 @@ def valid_file(path, asset):
         return hashlib.file_digest(stream, 'sha256').hexdigest() == asset['sha256']
 
 
-def download(url, path, asset):
+def download(sources, path, asset):
     part = path.with_suffix('.zip.part')
-    for attempt in range(3):
+    for attempt in range(4):
+        provider, url = sources[attempt % 2]
         if part.exists() and part.stat().st_size >= asset['bytes']:
             if valid_file(part, asset):
                 part.replace(path)
-                return
+                return provider
             part.unlink()
         offset = part.stat().st_size if part.exists() else 0
         headers = {'Range': f'bytes={offset}-'} if offset else {}
+        print(f"从 {provider} 获取 {path.name}，已缓存 {offset / 2**20:.1f} MiB", flush=True)
         try:
-            with urlopen(Request(url, headers=headers), timeout=90) as response:
+            with urlopen(Request(url, headers=headers), timeout=30) as response:
                 if response.status == 200:
                     offset = 0
                 elif response.status != 206 or not response.headers.get('Content-Range', '').startswith(f'bytes {offset}-'):
@@ -64,21 +69,26 @@ def download(url, path, asset):
                         if target.tell() + len(block) > asset['bytes']:
                             raise ValueError('Release file larger than manifest')
                         target.write(block)
-        except (OSError, IncompleteRead) as exc:
-            if isinstance(exc, HTTPError) and exc.code == 404:
-                raise RuntimeError(f'找不到公开数据分卷，请检查仓库名和 Release 是否已发布。{url}') from exc
-            if attempt == 2:
+        except (OSError, HTTPException, ValueError) as exc:
+            # HTTPError is also an OSError, with the request URL in filename.
+            if (isinstance(exc, OSError) and not isinstance(exc, HTTPError)
+                    and (exc.filename is not None or exc.errno in (errno.ENOSPC, errno.EROFS))):
                 raise
-            sleep(2 ** attempt)
+            reason = f'HTTP {exc.code}' if isinstance(exc, HTTPError) else type(exc).__name__
+            print(f'{provider} 下载失败（{reason}）', flush=True)
+            if attempt == 1:
+                sleep(2)
             continue
         if valid_file(part, asset):
             part.replace(path)
-            return
-    raise ValueError(f'{path.name} 下载不完整或 SHA-256 不符，请检查网络和发布版本。')
+            return provider
+        print(f'{provider} 返回的分卷不完整或 SHA-256 不符。', flush=True)
+    raise ValueError(f'{path.name} 两个来源均未能提供完整文件，请重试或使用本机分卷。')
 
 
 def ensure_assets(directory, manifest, repository=None):
     """Local input is read-only. Never replace a user-supplied ZIP."""
+    preferred = 'GitHub'
     for asset in manifest['assets']:
         path = directory / asset['name']
         print(f"核对 {path.name} ({asset['bytes'] / 2**20:.1f} MiB)", flush=True)
@@ -86,5 +96,12 @@ def ensure_assets(directory, manifest, repository=None):
             continue
         if repository is None:
             raise ValueError(f'{path.name} 缺失、大小错误或 SHA-256 不符。')
-        repo = github_repo(repository)
-        download(f"https://github.com/{repo}/releases/download/{manifest['tag']}/{path.name}", path, asset)
+        repo = github_repo(repository or GITHUB)
+        tag = manifest['tag']
+        sources = [
+            ('GitHub', f'https://github.com/{repo}/releases/download/{tag}/{path.name}'),
+            ('ModelScope', f'https://modelscope.cn/api/v1/datasets/{MODELSCOPE}/repo?Revision={tag}&FilePath={path.name}'),
+        ]
+        if preferred == 'ModelScope':
+            sources.reverse()
+        preferred = download(sources, path, asset)
