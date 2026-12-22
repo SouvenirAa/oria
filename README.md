@@ -6,11 +6,11 @@
 
 Oria 从你的使用场景、预算和已有设备出发，帮你挑选合适的数码产品。想保留显卡，把硬盘容量翻倍？接着说就行，Oria 会核对兼容性，算出新方案要多花多少钱。
 
-**《选出理想的桌面》 · 小何 × 团子 · 产品概念片 · 1 分 10 秒**　[下载 1080p 原片](https://github.com/SouvenirAa/oria/releases/download/film-v2/Oria-Ideal-Desktop-1080p.mp4)
+**《一张书桌，两套配置》 · 产品概念片 · 1 分 20 秒**　[下载 1080p 原片](https://github.com/SouvenirAa/oria/releases/download/film-v3/Oria-One-Desk-Two-Builds-1080p.mp4)
 
-https://github.com/user-attachments/assets/5b775610-da3a-4940-a260-ece9268ee3da
+https://github.com/user-attachments/assets/3aeb8d84-1c69-4b1d-9bd1-3ecfdb9f444b
 
-短片展示了如何围绕一台游戏主机，搭配显示器、键盘、耳机和音箱。**当前开源版已开放主机 DIY**，可以从零配机、复用旧件，也可以在已有方案上局部升级。
+白天剪片，晚上打游戏，1.2 米的书桌上怎么摆下显示器和音箱？从 RTX 5070 升级到 RTX 5070 Ti，为什么还得换机箱？**当前开源版已开放主机 DIY**，可以亲手[试试片中的改配](#试一次改配)，对比两套方案的配件和差价。
 
 [快速启动](#快速启动) · [模型与密钥](#接入自己的模型) · [试一次改配](#试一次改配) · [完整数据集](#完整数据集) · [常见问题](#常见问题) · [代码导读](#代码导读)
 
