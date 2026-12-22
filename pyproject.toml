@@ -1,0 +1,53 @@
+[project]
+name = "oria"
+version = "0.1.0"
+description = "Oria 数码选配助手，第一版聚焦主机 DIY"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "fastapi==0.141.1",
+    "httpx==0.28.1",
+    "pydantic==2.13.4",
+    "python-dotenv==1.2.2",
+    "pyjwt[crypto]==2.15.1",
+    "sqlalchemy[asyncio]==2.0.52",
+    "asyncpg>=0.30,<1",
+    "alembic>=1.16,<2",
+    "jsonschema==4.26.0",
+    "qdrant-client==1.19.0",
+    "redis==8.1.0",
+    "uvicorn[standard]==0.52.1",
+    "opentelemetry-sdk==1.45.1",
+    "opentelemetry-exporter-otlp-proto-http==1.45.1",
+    "ortools==9.15.6755",
+]
+
+[project.optional-dependencies]
+agent = ["agentscope==2.0.8", "ag-ui-protocol==0.1.22"]
+
+[dependency-groups]
+dev = [
+    "pillow==12.3.0",
+    "pytest==9.1.1",
+    "pytest-asyncio==1.4.0",
+]
+knowledge = [
+    "cssselect==1.3.0",
+    "lxml==6.1.1",
+    "numpy>=2.2,<3",
+    "pdfplumber==0.11.9",
+    "pypdfium2==5.14.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--basetemp=.pytest-tmp"
+asyncio_mode = "auto"
+pythonpath = ["."]
+markers = ["integration: requires ORIA_RUN_DB_TESTS=1 and Oria PostgreSQL"]

@@ -1,0 +1,377 @@
+{
+  "format": "oria-dataset-v1",
+  "tag": "dataset-v1",
+  "tables": [
+    {
+      "table": "manufacturers",
+      "count": 338,
+      "path": "tables/manufacturers.jsonl.gz",
+      "sha256": "99565e2652c027f567ae0d0b5a3125206ec5f03873f073c365334fcff3001e23",
+      "bytes": 13001
+    },
+    {
+      "table": "source_imports",
+      "count": 5,
+      "path": "tables/source_imports.jsonl.gz",
+      "sha256": "c0631781591942f42dae53a937deb45654d45e0dc8a90b9d92437f59ea9d1803",
+      "bytes": 27010
+    },
+    {
+      "table": "media_assets",
+      "count": 27768,
+      "path": "tables/media_assets.jsonl.gz",
+      "sha256": "25916cd6c85c14923b0b39fe8d3561f9c06864f6c2df0eb7f67f06d0665f2e6e",
+      "bytes": 2191661
+    },
+    {
+      "table": "benchmark_targets",
+      "count": 4384,
+      "path": "tables/benchmark_targets.jsonl.gz",
+      "sha256": "9701beb71d504627a51bd282e4f03f0bc91dfaa862acf74b84508fc2fd6edf0a",
+      "bytes": 642111
+    },
+    {
+      "table": "benchmark_suites",
+      "count": 23,
+      "path": "tables/benchmark_suites.jsonl.gz",
+      "sha256": "c4384c86f19125de1802d94db44d7a2c6eb76905fd40b924cdac73d6ced07b42",
+      "bytes": 1421
+    },
+    {
+      "table": "benchmark_metrics",
+      "count": 106,
+      "path": "tables/benchmark_metrics.jsonl.gz",
+      "sha256": "ffb501e3dddbd89caf8326f50b463fc3105e18fe46cf4b2fe0628faffa7fa2ac",
+      "bytes": 5295
+    },
+    {
+      "table": "benchmark_runs",
+      "count": 36382,
+      "path": "tables/benchmark_runs.jsonl.gz",
+      "sha256": "d2da318fad691cb16802c0646f8cf28f11a5f9959564355008fba6712014aca2",
+      "bytes": 12036823
+    },
+    {
+      "table": "benchmark_values",
+      "count": 50698,
+      "path": "tables/benchmark_values.jsonl.gz",
+      "sha256": "9ae27de2bf4d8aeea4e9d11f4628ebe3211b9b67f0e337fdb3b69f3a0d8da632",
+      "bytes": 19219750
+    },
+    {
+      "table": "benchmark_target_matches",
+      "count": 52552,
+      "path": "tables/benchmark_target_matches.jsonl.gz",
+      "sha256": "7d8a3f10c86a48087b5bf1ba7d2d54e36942e0db0eb72447df9b7a6c84597f81",
+      "bytes": 8481429
+    },
+    {
+      "table": "benchmark_value_references",
+      "count": 6190,
+      "path": "tables/benchmark_value_references.jsonl.gz",
+      "sha256": "120ec37960847ec20353c1793076bdd265950c3e4c0e51fc5e526d3a0c34d28a",
+      "bytes": 1441808
+    },
+    {
+      "table": "benchmark_selections",
+      "count": 5706,
+      "path": "tables/benchmark_selections.jsonl.gz",
+      "sha256": "cf6f55d5449c38fafd061e454ca95fee7488c228d09d7dd78768b95ceb202bc8",
+      "bytes": 451672
+    },
+    {
+      "table": "products",
+      "count": 29762,
+      "path": "tables/products.jsonl.gz",
+      "sha256": "1a8528ba7e3d6c3fc9f4ca86d3bd868d71361fdc3fd110e68ce4b25e2f603988",
+      "bytes": 3753842
+    },
+    {
+      "table": "product_identifiers",
+      "count": 133889,
+      "path": "tables/product_identifiers.jsonl.gz",
+      "sha256": "de1c22cf62cf5d5e53ed0665a63b95e93addacebb2d4677bfc98f3d9c2796e5b",
+      "bytes": 8852676
+    },
+    {
+      "table": "source_records",
+      "count": 29763,
+      "path": "tables/source_records.jsonl.gz",
+      "sha256": "a3dbc8352f1959a650afe81be8e5784a494b3ad8a1993beaac78d7e76a186f85",
+      "bytes": 14882018
+    },
+    {
+      "table": "manufacturer_aliases",
+      "count": 344,
+      "path": "tables/manufacturer_aliases.jsonl.gz",
+      "sha256": "038b188e7def51c8303e923843aa27b411c30455f3c5e5112922fb00a710c954",
+      "bytes": 32728
+    },
+    {
+      "table": "cpu_specs",
+      "count": 789,
+      "path": "tables/cpu_specs.jsonl.gz",
+      "sha256": "b1aa8bd139a8f7ccd7b61a8af5df5b71b202f4c5f852c82bba4876cf4426fc94",
+      "bytes": 103598
+    },
+    {
+      "table": "motherboard_specs",
+      "count": 3701,
+      "path": "tables/motherboard_specs.jsonl.gz",
+      "sha256": "2b6029ac5792b159f22ddfb7cdb98c8693cad0245ea5f21e35c376357925caaf",
+      "bytes": 561662
+    },
+    {
+      "table": "gpu_specs",
+      "count": 3865,
+      "path": "tables/gpu_specs.jsonl.gz",
+      "sha256": "5e37224f3f2b59dc83056f104153f01333ba5efe813bf44448a34f959a2caa75",
+      "bytes": 511946
+    },
+    {
+      "table": "ram_specs",
+      "count": 4876,
+      "path": "tables/ram_specs.jsonl.gz",
+      "sha256": "55b51b2e9a5ee619a3bd5cb6995ded5f66244120ad14a17056b86b0f73bfc6e4",
+      "bytes": 387197
+    },
+    {
+      "table": "storage_specs",
+      "count": 3499,
+      "path": "tables/storage_specs.jsonl.gz",
+      "sha256": "92d0c967865708324e31f342beb16f25bcfdf1cdefd458548f1ca83fec67ffe4",
+      "bytes": 145289
+    },
+    {
+      "table": "psu_specs",
+      "count": 3299,
+      "path": "tables/psu_specs.jsonl.gz",
+      "sha256": "ba2695cb070fc5a431eb98a93ad588d989aa905c59e0ddb333d8e12c5b9ba769",
+      "bytes": 208216
+    },
+    {
+      "table": "cooler_specs",
+      "count": 2420,
+      "path": "tables/cooler_specs.jsonl.gz",
+      "sha256": "8f0fc00ba5639e1ac3d12582720362215b8a4a1800e7a94692e30816f2e80466",
+      "bytes": 199968
+    },
+    {
+      "table": "case_specs",
+      "count": 3804,
+      "path": "tables/case_specs.jsonl.gz",
+      "sha256": "23deeab8f831eb5a87375685f5f183d9edaddc6b7f1ca99fbc87f76d81705f1a",
+      "bytes": 454787
+    },
+    {
+      "table": "fan_specs",
+      "count": 3509,
+      "path": "tables/fan_specs.jsonl.gz",
+      "sha256": "71dd27086f9d68d47f35a9d6a6fc37f5c57ce72ade8ae106291c16f92c7ba0d7",
+      "bytes": 262378
+    },
+    {
+      "table": "offers",
+      "count": 0,
+      "path": "tables/offers.jsonl.gz",
+      "sha256": "3dc4b25b48bf60d846ace51253d5c59d2ba5609b2d0da4d2ebf02c9ac6c35177",
+      "bytes": 38
+    },
+    {
+      "table": "price_observations",
+      "count": 0,
+      "path": "tables/price_observations.jsonl.gz",
+      "sha256": "ed3814c88771d9686c0d1c889e588a0f0684335b8c1b4771b25d2717863e4ce8",
+      "bytes": 50
+    },
+    {
+      "table": "product_reference_prices",
+      "count": 14122,
+      "path": "tables/product_reference_prices.jsonl.gz",
+      "sha256": "99443e8838e6869cb1e54aa5060835dc66a450c170250e209fa49c1cb7e6e999",
+      "bytes": 10731134
+    },
+    {
+      "table": "product_price_estimates",
+      "count": 15640,
+      "path": "tables/product_price_estimates.jsonl.gz",
+      "sha256": "686ac89b8289a35ab39deeca900685c735c13d60d72aa2a01e888289ad17dff7",
+      "bytes": 21030124
+    },
+    {
+      "table": "category_manufacturer_images",
+      "count": 0,
+      "path": "tables/category_manufacturer_images.jsonl.gz",
+      "sha256": "2cd59d3c56d9f2efa778715a9f18d9633f3ed8a888f1a3727d665fdcb6530e67",
+      "bytes": 60
+    },
+    {
+      "table": "product_images",
+      "count": 117577,
+      "path": "tables/product_images.jsonl.gz",
+      "sha256": "49a58c82ab175d0ded7e4bd88520a9315566a96f3e63fdf46f3e476e645aea3d",
+      "bytes": 47976729
+    },
+    {
+      "table": "catalog_publications",
+      "count": 1,
+      "path": "tables/catalog_publications.jsonl.gz",
+      "sha256": "04d954bc70e57e666394645df8ff34263f81027813e934df0b64075d3d87a364",
+      "bytes": 376
+    },
+    {
+      "table": "evidence_records",
+      "count": 687,
+      "path": "tables/evidence_records.jsonl.gz",
+      "sha256": "2f6908166f700d3d4d3263f61c99891a921742713048b20990d36df20d4ef9f5",
+      "bytes": 91559
+    },
+    {
+      "table": "knowledge_documents",
+      "count": 687,
+      "path": "tables/knowledge_documents.jsonl.gz",
+      "sha256": "4e49a43f19657871690594d2d585a60b73de5b30c940a743c1d7aeabd9bd08b7",
+      "bytes": 138008
+    },
+    {
+      "table": "knowledge_chunks",
+      "count": 19553,
+      "path": "tables/knowledge_chunks.jsonl.gz",
+      "sha256": "e68fcc724cd947253d60c742da3ed49acf53779a5c1841baefa5fbe875303009",
+      "bytes": 21237858
+    },
+    {
+      "table": "language_annotations",
+      "count": 20240,
+      "path": "tables/language_annotations.jsonl.gz",
+      "sha256": "8493e3e3a60f7886a75f0576e5ad131fa38d9cfd607b4df58812029070f91814",
+      "bytes": 2142654
+    },
+    {
+      "table": "chunk_translations",
+      "count": 0,
+      "path": "tables/chunk_translations.jsonl.gz",
+      "sha256": "73f3810f9b0e713fa01525e008e776aa59edb8841f48ce70e7c1488730a1256b",
+      "bytes": 50
+    },
+    {
+      "table": "product_aliases",
+      "count": 97688,
+      "path": "tables/product_aliases.jsonl.gz",
+      "sha256": "57dff8b9b1e89d20c162214d865c362a9584005d94af26a3ce1d662883fa9cac",
+      "bytes": 18206492
+    },
+    {
+      "table": "search_terminology",
+      "count": 24,
+      "path": "tables/search_terminology.jsonl.gz",
+      "sha256": "bf7f8e8e57b233fcf63bfa488297c05b775b2d15c721e22525d094f8c6312b76",
+      "bytes": 17282
+    },
+    {
+      "table": "dictionary_releases",
+      "count": 1,
+      "path": "tables/dictionary_releases.jsonl.gz",
+      "sha256": "addd35d1627e9c5f3851a294e3f15b47c69fef127b87cbf10053e195a37a5713",
+      "bytes": 473
+    },
+    {
+      "table": "policy_versions",
+      "count": 5,
+      "path": "tables/policy_versions.jsonl.gz",
+      "sha256": "505d55bd7320b0892175c5fe8cf17479cec95893f151801e4716412675b35832",
+      "bytes": 951
+    },
+    {
+      "table": "index_publications",
+      "count": 2,
+      "path": "tables/index_publications.jsonl.gz",
+      "sha256": "cd607555ab9ba7819145b843bf5e336aa518facd94aa0df37c5df9a0ee42bf33",
+      "bytes": 1145
+    },
+    {
+      "table": "cpu_board_support",
+      "count": 0,
+      "path": "tables/cpu_board_support.jsonl.gz",
+      "sha256": "d33a6c3728d0a6e7422bb311d6865646c15bfeccae4fc54a155675a42d765b2e",
+      "bytes": 49
+    },
+    {
+      "table": "product_power_facts",
+      "count": 0,
+      "path": "tables/product_power_facts.jsonl.gz",
+      "sha256": "ef88b0ff169b0bada526a125066ba6f56471b954e7f5c9ac593bfd6083af1657",
+      "bytes": 51
+    },
+    {
+      "table": "product_installation_facts",
+      "count": 0,
+      "path": "tables/product_installation_facts.jsonl.gz",
+      "sha256": "fe00db2642b30bcb820876656e54b40a91a7bfbc10b211ede0d4491ab48ef2df",
+      "bytes": 58
+    },
+    {
+      "table": "document_domain_scopes",
+      "count": 0,
+      "path": "tables/document_domain_scopes.jsonl.gz",
+      "sha256": "c5218f70f5dc67f644bc7632e6b4bf0209118c88aa4fcb32ea94f29a2724b51a",
+      "bytes": 54
+    },
+    {
+      "table": "chunk_domain_scopes",
+      "count": 0,
+      "path": "tables/chunk_domain_scopes.jsonl.gz",
+      "sha256": "33043cbb579838bb6c6c6ffa2dc5d87cde0a09f8fac684c5be8b9944156b8cfa",
+      "bytes": 51
+    }
+  ],
+  "vectors": [
+    {
+      "collection": "oria_products_qwen37_1024_m4_20261101",
+      "count": 29762,
+      "path": "vectors/oria_products_qwen37_1024_m4_20261101.jsonl.gz",
+      "sha256": "fa141dc156c03ef494fdfe0cd4dea871cb7d1ccbe4a88ec6b88d7b256e0bacaa",
+      "bytes": 164607096,
+      "dimension": 1024,
+      "distance": "Cosine",
+      "payload_schema": {
+        "publication_id": "keyword",
+        "category": "keyword"
+      },
+      "expected_table": "products"
+    },
+    {
+      "collection": "oria_knowledge_qwen37_1024_k6_20261029",
+      "count": 19553,
+      "path": "vectors/oria_knowledge_qwen37_1024_k6_20261029.jsonl.gz",
+      "sha256": "c26114ec6feebe7f68b63058b6f63695e5a3c63e32111eb0621ab1d7c99b30fd",
+      "bytes": 129966210,
+      "dimension": 1024,
+      "distance": "Cosine",
+      "payload_schema": {},
+      "expected_table": "knowledge_chunks"
+    }
+  ],
+  "assets": [
+    {
+      "name": "oria-dataset-v1-001.zip",
+      "bytes": 1610571653,
+      "sha256": "352a47b3be488b9ffbc96554446a2798fb792e24b0d0b0cd1739f3753e4eb8ea"
+    },
+    {
+      "name": "oria-dataset-v1-002.zip",
+      "bytes": 1610491447,
+      "sha256": "ab5e6c08d1423809da53b42b39478c7143d6278cff83321a6c696e34dbf813b5"
+    },
+    {
+      "name": "oria-dataset-v1-003.zip",
+      "bytes": 1610533137,
+      "sha256": "872bbe505cbc63a612cfbe7ee26f633f480c6e6d132701650d6f5e01d37b4a5a"
+    },
+    {
+      "name": "oria-dataset-v1-004.zip",
+      "bytes": 194503937,
+      "sha256": "2b5405bffa1fa1cb0b9a6330ec076b11d76637cdd2764cd60425ab74325e672d"
+    }
+  ]
+}

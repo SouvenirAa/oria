@@ -1,0 +1,13 @@
+{
+  "scope": "isolated_integration_media_display_only_not_product_identity_or_recommendation",
+  "source_file_key": "data/media/zol-gallery-20261018/bd076c12ebac8d962c9157be539aa32355aea6ec62df90948f527e27b9743c79.jpg",
+  "sha256": "bd076c12ebac8d962c9157be539aa32355aea6ec62df90948f527e27b9743c79",
+  "mime_type": "image/jpeg",
+  "width": 733,
+  "height": 550,
+  "source_product_id": "001a23a3-4b4f-5892-a8cc-bee6938c3867",
+  "source_product_name": "AMD Ryzen 5 2600 OEM/Tray",
+  "source_media_mapping": "data/media/zol-gallery-20261018-metadata/product-display-images-v1.jsonl",
+  "original_media_modified": false,
+  "fixture_product_identity_verified": false
+}

@@ -1,0 +1,79 @@
+# Local, single-user installation. start.ps1 and start.sh pin the project and env file.
+x-db: &db
+  ORIA_RUNTIME_ENVIRONMENT: integration
+  ORIA_DEPLOYMENT_ID: oria-demo
+  ORIA_LOAD_DOTENV: '0'
+  ORIA_DATABASE_URL: postgresql+asyncpg://oria_demo:${ORIA_DEMO_DB_PASSWORD:?Run the start script}@postgres:5432/oria_demo
+  ORIA_WORKER_MODEL_CALLS_ENABLED: '0'
+  ORIA_AGENT_ALLOW_MODEL_CALLS: '0'
+  ORIA_ROUTING_ALLOW_MODEL_CALLS: '0'
+  ORIA_HYBRID_RECALL_ENABLED: '0'
+  ORIA_RETRIEVAL_ALLOW_MODEL_CALLS: '0'
+  ORIA_QUERY_TRANSLATION_ENABLED: '0'
+  ORIA_LANGFUSE_EXPORT_ENABLED: '0'
+
+x-runtime: &runtime
+  image: oria-api:local-demo
+  pull_policy: never
+  volumes: [runtime-data:/srv/oria/data]
+  environment:
+    <<: *db
+    ORIA_REDIS_URL: redis://redis:6379/0
+    ORIA_QDRANT_URL: http://qdrant:6333
+    ORIA_INTEGRATION_AUTH_ENABLED: '1'
+    ORIA_INTEGRATION_AUTH_TOKEN: ${ORIA_DEMO_ACCESS_TOKEN:?Run the start script}
+    ORIA_INTEGRATION_AUTH_SUBJECT: demo-user
+    ORIA_CUSTOM_MODEL_ENCRYPTION_KEY: ${ORIA_DEMO_ENCRYPTION_KEY:?Run the start script}
+    ORIA_CHAT_BASE_URL: https://api.deepseek.com
+    ORIA_CHAT_MODEL: deepseek-flash
+    ORIA_CHAT_API_KEY: ${ORIA_DEMO_DEEPSEEK_KEY:-}
+    ORIA_WORKER_MODEL_CALLS_ENABLED: '1'
+    ORIA_AGENT_ALLOW_MODEL_CALLS: '1'
+    ORIA_ROUTING_ALLOW_MODEL_CALLS: '1'
+
+services:
+  postgres:
+    environment:
+      POSTGRES_USER: oria_demo
+      POSTGRES_PASSWORD: ${ORIA_DEMO_DB_PASSWORD:?Run the start script}
+      POSTGRES_DB: oria_demo
+  init:
+    image: oria-api:local-demo
+    build: {context: ., dockerfile: deploy/api.Dockerfile}
+    environment: *db
+    volumes: [runtime-data:/srv/oria/data]
+    depends_on: {postgres: {condition: service_healthy}}
+    command: [sh, -ec, "alembic upgrade head && python -m scripts.demo.seed"]
+    restart: 'no'
+  api:
+    <<: *runtime
+    depends_on:
+      init: {condition: service_completed_successfully}
+      redis: {condition: service_healthy}
+      qdrant: {condition: service_started}
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/ready',timeout=4)"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+  worker:
+    <<: *runtime
+    command: [python, -m, app.worker]
+    depends_on: {api: {condition: service_healthy}}
+  frontend:
+    image: oria-frontend:local-demo
+    build: {context: ., dockerfile: frontend/Dockerfile}
+    ports: ['127.0.0.1:${ORIA_DEMO_PORT:-5181}:80']
+    environment:
+      ORIA_RUNTIME_ENVIRONMENT: integration
+      ORIA_LOCAL_ACCESS_ENABLED: '1'
+      ORIA_LOCAL_ACCESS_TOKEN: ${ORIA_DEMO_ACCESS_TOKEN:?Run the start script}
+    depends_on: {api: {condition: service_healthy}}
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, 'http://127.0.0.1/api/v1/me']
+      interval: 5s
+      timeout: 4s
+      retries: 12
+
+volumes:
+  runtime-data:

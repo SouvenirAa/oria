@@ -1,0 +1,49 @@
+# Full local installation. Layer after compose.yaml and compose.demo.yaml.
+x-full-db: &db
+  ORIA_DEPLOYMENT_ID: oria-full
+  ORIA_DATABASE_URL: postgresql+asyncpg://oria_full:${ORIA_DEMO_DB_PASSWORD:?Run the start script}@postgres:5432/oria_full
+
+x-full-runtime: &runtime
+  <<: *db
+  ORIA_INTEGRATION_AUTH_SUBJECT: full-user
+  ORIA_HYBRID_RECALL_ENABLED: '1'
+  ORIA_EMBEDDING_BASE_URL: https://maas.qianwenaiapi.com/compatible-mode/v1
+  ORIA_EMBEDDING_API_KEY: ${ORIA_FULL_EMBEDDING_KEY:-}
+  ORIA_RERANK_API_KEY: ${ORIA_FULL_RERANK_KEY:-}
+  ORIA_RETRIEVAL_ALLOW_MODEL_CALLS: ${ORIA_FULL_RETRIEVAL_CALLS:-0}
+
+services:
+  qdrant:
+    healthcheck:
+      test: ["CMD", "bash", "-ec", 'exec 3<>/dev/tcp/127.0.0.1/6333; printf "GET /readyz HTTP/1.0\r\n\r\n" >&3; head -n 1 <&3 | grep -q " 200 "']
+      interval: 5s
+      timeout: 4s
+      retries: 30
+  postgres:
+    environment:
+      POSTGRES_USER: oria_full
+      POSTGRES_DB: oria_full
+  init:
+    image: oria-api:local-full
+    depends_on:
+      qdrant: {condition: service_healthy}
+    environment:
+      <<: *db
+      ORIA_DATASET_REPO: ${ORIA_DATASET_REPO:-}
+      ORIA_DATASET_LOCAL: ${ORIA_DATASET_LOCAL:-0}
+    volumes:
+      - type: bind
+        source: ${ORIA_DATASET_DIR:-./scripts/dataset}
+        target: /dataset
+        read_only: true
+        bind: {create_host_path: false}
+    command: [sh, -ec, "alembic upgrade head && python -m scripts.dataset.install"]
+  api:
+    image: oria-api:local-full
+    environment: *runtime
+  worker:
+    image: oria-api:local-full
+    environment: *runtime
+  frontend:
+    image: oria-frontend:local-full
+    ports: !override ['127.0.0.1:${ORIA_FULL_PORT:-5182}:80']

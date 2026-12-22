@@ -1,0 +1,39 @@
+.run-progress{margin-top:12px;border-top:1px solid var(--line);padding-top:8px;min-width:0}
+.assistant-turn .run-card{margin:0 0 10px;padding:0;border:0;border-radius:0;background:none}.assistant-turn .run-card>div:first-child{min-height:30px}.assistant-turn .run-card .btn{margin-left:auto}.assistant-turn .run-progress{display:block;margin-top:4px;padding-top:0;border-top:0}.assistant-turn .summary-card{margin-top:14px}.assistant-turn .message-text+.message-text{margin-top:10px}.current-activity{display:flex;align-items:center;gap:8px;margin:4px 0 6px;color:var(--muted);font-size:12px;line-height:1.7}.activity-list{list-style:none;padding:0;margin:6px 0 12px;display:grid;gap:8px}.activity-list>li{display:flex;gap:8px;align-items:flex-start}.activity-list small{display:block;color:var(--muted)}.activity-indicator{width:17px;height:17px;flex-shrink:0;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;margin-top:2px;color:var(--brand)}.activity-indicator.running{background:var(--brand-soft);border-color:var(--brand)}
+.progress-toggle{display:flex;align-items:center;gap:9px;min-height:36px;padding:4px 0;border:0;background:none;color:var(--ink);cursor:pointer;font:inherit}.progress-toggle small{color:var(--muted)}.progress-toggle svg{transition:transform .16s ease}.progress-toggle .rotated{transform:rotate(180deg)}
+.progress-detail{font-size:13px;line-height:1.7;overflow-wrap:anywhere}.progress-detail>p{margin:8px 0}.progress-steps{padding:0;list-style:none;display:grid;gap:12px}.progress-steps>li{padding:12px;background:white;border:1px solid var(--line);border-radius:10px}.progress-steps p{margin:5px 0}.progress-step-heading{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.progress-step-heading small{margin-left:auto;color:var(--muted)}.step-indicator{display:grid;place-items:center;width:17px;height:17px;border:1px solid var(--line);border-radius:50%;color:var(--brand);flex-shrink:0}.step-artifact{margin-top:9px;padding-top:7px;border-top:1px solid var(--line)}.step-artifact .actions{flex-wrap:wrap}.step-artifact .btn{font-size:12px;white-space:normal;text-align:left}.expert-progress{margin-top:15px}.expert-progress h4{margin:0 0 8px}.expert-progress>div{margin-top:8px;padding:10px 12px;border:1px solid var(--line);border-radius:10px}.expert-progress ul{margin:7px 0;padding-left:20px;color:var(--muted)}
+@media(max-width:760px){.progress-toggle{min-height:44px;flex-wrap:wrap}.progress-detail .btn{min-height:44px}.progress-step-heading small{margin-left:0;width:100%;padding-left:25px}.progress-steps>li{padding:10px}}
+@media(prefers-reduced-motion:reduce){.progress-toggle svg{transition:none}}
+
+.run-error{margin:8px 0;padding:9px 11px;border-left:3px solid #b45309;background:#fffbeb;color:#854d0e;border-radius:0 6px 6px 0;line-height:1.7;overflow-wrap:anywhere}
+.public-activity-note{margin:3px 0 8px;color:var(--muted);font-size:12px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+.activity-list>li>div{min-width:0}.activity-list .current-activity{margin:0}.activity-list .public-activity-note{margin:4px 0;color:var(--ink);font-size:14px;line-height:1.8}
+.message-sources{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:9px 0 12px}.message-sources>small{color:var(--muted);font-size:11px}.message-sources .btn{min-height:32px;padding:5px 9px;font-size:11px;max-width:100%;text-align:left}.message-sources .btn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.message-sources .btn svg{flex-shrink:0}@media(max-width:760px){.message-sources .btn{min-height:44px}}
+
+.streaming-draft{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8}.streaming-draft p{margin:6px 0}
+.activity-list>.operation-group{display:block}.operation-group-toggle{display:flex;align-items:center;gap:7px;max-width:100%;min-height:32px;padding:3px 0;border:0;background:none;color:var(--muted);font:inherit;text-align:left;cursor:pointer}.operation-group-toggle:hover{color:var(--ink)}.operation-group-toggle svg{flex-shrink:0;transition:transform .16s ease}.operation-group-toggle svg.collapsed{transform:rotate(-90deg)}.operation-group-items{margin:4px 0 8px 7px;padding:3px 0 3px 18px;border-left:1px solid var(--line)}
+@media(max-width:760px){.operation-group-toggle{min-height:44px}}@media(prefers-reduced-motion:reduce){.operation-group-toggle svg{transition:none}}
+/* Match the shape and alignment of a user message and an assistant reply. */
+.conversation-skeleton .skeleton-bubble{width:min(44%,360px);padding:13px 15px}
+.conversation-skeleton .skeleton-bubble span,.conversation-skeleton .skeleton-reply span{display:block;height:12px;border-radius:6px;background:var(--line)}
+.conversation-skeleton .skeleton-reply{display:grid;gap:10px;max-width:580px;padding-top:3px}
+.conversation-skeleton .skeleton-reply span:first-child{width:36px;height:8px;background:var(--brand-soft)}
+.conversation-skeleton .skeleton-reply span:nth-child(3){width:88%}
+.conversation-skeleton .skeleton-reply span:last-child{width:63%}
+
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  @supports (background-clip: text) {
+    .activity-shimmer {
+      background-image: linear-gradient(105deg, var(--muted) 40%, var(--brand) 50%, var(--muted) 60%);
+      background-size: 250% 100%;
+      background-position: 100% 0;
+      background-clip: text;
+      color: transparent;
+      animation: activity-shimmer 2.4s ease-in-out infinite;
+    }
+  }
+}
+@keyframes activity-shimmer {
+  0%, 18% { background-position: 100% 0; }
+  70%, 100% { background-position: 0 0; }
+}

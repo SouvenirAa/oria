@@ -1,0 +1,10 @@
+# Shell entry points must run in Linux containers even after a Windows checkout.
+*.sh text eol=lf
+*.ps1 text eol=crlf
+*.png binary
+*.jpg binary
+# Release identities cover the exact bytes, including original line endings.
+/policies/runtime-governance-v1.json -text
+/data/manifests/optimizer-policy-m5-*.json -text
+/scripts/dataset/manifest.json -text
+/DATA-NOTICE.md text eol=lf

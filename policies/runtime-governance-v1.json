@@ -1,0 +1,27 @@
+{
+  "automation_effect": "save_only",
+  "classes": {
+    "heavy": 1,
+    "standard": 3
+  },
+  "dependency_failures_to_open": 3,
+  "fee_contexts": [
+    "run",
+    "conversation_turn",
+    "online_operation",
+    "offline_batch"
+  ],
+  "max_expert_depth": 1,
+  "max_expert_model_calls": 6,
+  "max_experts_accepted": 4,
+  "max_experts_parallel": 2,
+  "paid_calls_default": "closed",
+  "pools": {
+    "background": 1,
+    "chat_interactive": 2,
+    "data": 1
+  },
+  "public_retrieval_actor": "system_non_login",
+  "version": "runtime-governance-v1-20261104",
+  "worker_started": false
+}

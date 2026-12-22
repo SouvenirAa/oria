@@ -1,0 +1,186 @@
+# Oria · 对话式数码选配助手
+
+把一句「预算 8000 元，主要玩游戏」变成一份可以检查、修改和保存的主机配置。后续可以调整预算、锁定显卡，或让系统保留旧配件重新计算。当前完整推荐流程覆盖 **主机 DIY**。
+
+[快速启动](#快速启动) · [完整数据集](#完整数据集) · [接入自己的模型](#接入自己的模型) · [试一次改配](#试一次改配) · [常见问题](#常见问题) · [代码导读](#代码导读)
+
+## 快速启动
+
+准备好运行 Linux 容器的 Docker Desktop，或 Docker Engine 和支持 `docker compose up --wait` 的 Compose 插件。第一次构建需要联网下载镜像和依赖。本机无需另装 Python、Node.js、PostgreSQL 或向量数据库。
+
+先克隆仓库，进入项目根目录。
+
+```sh
+git clone https://github.com/SouvenirAa/oria.git
+cd oria
+```
+
+两种安装共用启动脚本，各自保存配置和数据库。**任选一种即可**，安装都无需模型 Key。
+
+| 安装方式 | Windows PowerShell | macOS / Linux | 本机入口 |
+| --- | --- | --- | --- |
+| 体验版 · 24 款模拟配件和示例方案 | `.\start.ps1` | `sh start.sh` | [5181](http://127.0.0.1:5181/) |
+| 完整版 · 29,762 款配件、知识库和两套向量索引 | `.\start.ps1 -Full` | `sh start.sh full` | [5182](http://127.0.0.1:5182/) |
+
+完整版需要 Docker Compose 2.24.4 或更新版本，使用 [dataset-v1](https://github.com/SouvenirAa/oria/releases/tag/dataset-v1) 数据包。使用 ZIP 源码、Fork 或本机分卷，请看[完整数据集](#完整数据集)。
+
+### 快速体验
+
+**Windows · PowerShell**
+
+```powershell
+.\start.ps1
+```
+
+**macOS / Linux**
+
+```sh
+sh start.sh
+```
+
+终端显示 `Oria is ready` 后，打开 **[http://127.0.0.1:5181](http://127.0.0.1:5181/)**。打开侧栏里的 8000 元主机示例，查看配置清单、价格和需要核实的条件。安装过程不调用外部模型。
+
+| 本地体验内容 | 需要的配置 |
+| --- | --- |
+| 查看安装时由 CP-SAT 求解并保存的方案、浏览商品、核对规格 | 无需 Key |
+| 自然语言对话、需求澄清、生成和修改方案 | 接入下文的一种对话模型 |
+| 完整商品库、厂商手册和预计算向量 | 选择完整版，在线查询向量与精排另需对应的服务密钥 |
+
+体验库内置 **8 类 24 款虚构配件**，使用模拟价格，适合学习流程，不能用作实际采购依据。商品检索支持型号精确匹配、结构化筛选和 BM25。知识库未发布，涉及厂商手册的查询可能提示资料不可用。无需为体验版配置 Embedding、精排或 Langfuse。
+
+## 完整数据集
+
+首次运行从 Git 的 `origin` 识别 GitHub 仓库，下载约 **4.68 GiB** 的四个分卷。建议 Docker 存储位置预留至少 20 GiB 空间。安装器按[随代码固定的清单](scripts/dataset/manifest.json)校验 SHA-256，创建独立 PostgreSQL 数据库并导入 46 张表的业务数据，恢复商品图片、687 份知识文档和 19,553 个知识片段，向 Qdrant 写入 49,315 个已有向量。首次安装可能需要数分钟，可另开终端运行 `docker logs -f oria-full-init-1` 查看进度。
+
+终端显示就绪后访问 [完整版](http://127.0.0.1:5182/)，可以直接[查询 Ryzen 5 8500G](http://127.0.0.1:5182/api/v1/products/resolve?query=Ryzen%205%208500G)。首次安装只有本机账户，没有预置对话。可以在[就绪接口](http://127.0.0.1:5182/api/health/ready)查看 `status` 和已发布的知识索引。价格来自历史快照，含估价。
+
+**下载 ZIP 源码或使用 Fork 时**，将下方的 `OWNER/REPO` 换为实际发布分卷的 GitHub 仓库。
+
+```powershell
+.\start.ps1 -Full -Repository OWNER/REPO
+```
+
+```sh
+ORIA_DATASET_REPO=OWNER/REPO sh start.sh full
+```
+
+**已有本机分卷时**，把四个 ZIP 放进同一目录，保留原文件名，无需解压。以下命令从本机读取数据，构建镜像仍可能联网。
+
+```powershell
+.\start.ps1 -Full -DatasetDir 'D:\Downloads\dataset-v1'
+```
+
+```sh
+ORIA_DATASET_DIR="$HOME/Downloads/dataset-v1" sh start.sh full
+```
+
+下载中断可重跑原命令。校验失败时按日志重新获取对应分卷。安装成功后再用 `.\start.ps1 -Full` 或 `sh start.sh full` 启动，无需保留本机 ZIP 或重复下载。停止用 `.\start.ps1 -Full -Stop` 或 `sh start.sh full stop`。遇到数据库已存在其他数据或版本不一致时，安装器会停止，保留原有数据。
+
+## 接入自己的模型
+
+以下两种方式任选一种。模型请求会发送至所选服务商，验证接口和后续聊天可能产生费用。一次配机对话可能包含多次请求。
+
+### 使用 DeepSeek，只填一个 Key
+
+1. 首次启动后，体验版打开 `deploy/.env.demo`，完整版打开 `deploy/.env.full`。
+2. 两版共用相同的变量名。找到第一行 `ORIA_DEMO_DEEPSEEK_KEY=`，在等号后填入自己的 Key，其余行保留。
+3. 保存后再次运行上面的启动命令，刷新网页，在输入框旁确认已选中 `deepseek-flash`。
+
+使用 [DeepSeek 开放平台](https://platform.deepseek.com/) 的 API Key。脚本固定使用官方接口。启动检查只验证本地配置是否加载，密钥是否有效、余额是否充足要以实际调用为准。
+
+### 在网页里添加兼容模型
+
+1. 点击输入框旁的模型名称，选择 **模型管理 → 添加模型 → 自定义接入**。
+2. 输入网关名称、服务地址和 Key。地址需为公网 HTTPS 地址，使用默认 443 端口，例如 `https://provider.example/v1`。系统会追加 `/chat/completions`。
+3. 选择或填入实际 API 模型 ID，核对上下文窗口和回复预留，点击「连接并添加」。模型需支持 OpenAI Chat Completions 兼容的流式输出、JSON 响应和工具调用。
+4. 连接验证通过后，回到输入框旁的模型菜单，选择新模型即可对话，无需重启。
+
+网页添加的密钥由后端加密保存。请将对应的 `deploy/.env.demo` 或 `deploy/.env.full` 与本机数据卷一起妥善保管，重建此文件会导致旧数据库密码与模型加密密钥不匹配。请勿提交、分享该文件或粘贴完整的 Compose 配置输出。
+
+### 完整版可选的在线检索
+
+仅接入对话模型也可以配机。预计算向量解决已有资料的建库问题。新问题要生成查询向量，还需要与索引相同的模型。默认关闭检索模型网络请求，可用关键词和结构化检索。需要在线检索时，在 `deploy/.env.full` 填写对应服务的密钥，设置 `ORIA_FULL_RETRIEVAL_CALLS=1` 后重启完整版，会产生相应服务费用。
+
+- `ORIA_FULL_EMBEDDING_KEY` 对应 `maas.qianwenaiapi.com` 上的 `qwen3.7-text-embedding`，1024 维。
+- `ORIA_FULL_RERANK_KEY` 对应 `dashscope.aliyuncs.com` 上的 `qwen3-rerank`。两项均与聊天密钥分开。
+
+## 试一次改配
+
+以下示例使用体验版的模拟目录。接好模型后新建对话，发送以下需求。
+
+> 预算 8000 元，配一台游戏主机。至少 32 GB 内存、1 TB 固态硬盘和 12 GB 显存。请用演示目录的参考价生成并保存一套方案。
+
+等方案保存后，在同一会话继续。
+
+> 预算提高到 9000 元，显卡换成 16 GB 显存的型号。如果新卡装不下，允许一起换机箱，其他配件保留。
+
+检查新旧版本的差异。演示显卡 `D-G16` 长 335 mm，限长 320 mm 的 `D-K320` 机箱无法容纳它。新方案应满足预算和尺寸限制。
+
+## 启动脚本做了什么
+
+```mermaid
+flowchart LR
+    UI[浏览器] -->|127.0.0.1| Web[Nginx + React]
+    Web -->|HTTP / SSE| API[FastAPI]
+    API --> PG[(PostgreSQL)]
+    API --> Redis[(Redis)]
+    Redis -->|唤醒| Worker[Worker]
+    Worker --> PG
+    API -->|意图路由| LLM[用户配置的模型]
+    Worker -->|ReAct 主控| LLM
+    Worker --> Tools[工具校验与商品检索]
+    Tools --> Solver[兼容规则与 CP-SAT]
+    Solver -->|终检与版本保存| PG
+```
+
+脚本以 `oria-demo` 为独立 Compose 项目，生成本地凭据，启动 PostgreSQL、Redis 和 Qdrant，执行 Alembic 迁移。初始化程序写入演示目录、求解策略和本地账户，用实际求解器生成示例。API 就绪后启动 Worker 和前端代理。Qdrant 在体验版中随基础服务启动，未载入正式索引。
+
+数据库和业务文件保存在该项目自己的 Docker 命名卷里。重复运行同一启动命令会复用已有数据。体验版使用本机单用户自动登录，访问入口仅绑定回环地址，适合个人电脑，请勿将此入口代理到公网。
+
+### 体验版停止和恢复
+
+| 操作 | Windows PowerShell | macOS / Linux |
+| --- | --- | --- |
+| 停止并保留数据 | `.\start.ps1 -Stop` | `sh start.sh stop` |
+| 恢复或更新配置 | `.\start.ps1` | `sh start.sh` |
+
+## 常见问题
+
+**启动时提示 Docker 无法连接**
+
+先启动 Docker Desktop，等 `docker info` 能显示服务端信息后重试。若构建时下载失败，检查 Docker Hub、PyPI 和 npm 的网络连通性。
+
+**5181 端口已被占用**
+
+在 PowerShell 执行 `$env:ORIA_DEMO_PORT = '5183'` 后再运行 `.\start.ps1`。macOS / Linux 执行 `ORIA_DEMO_PORT=5183 sh start.sh`。访问终端最后打印的地址。
+
+**页面能打开，但模型显示不可用**
+
+先按上面的说明接入模型。体验版不会读取开发用的根目录 `.env` 或历史验收用的 `deploy/.env.m8`。修改本机配置文件后重新执行启动命令，网页添加模型后需手动选中。
+
+**怎样确认服务和数据是否正常**
+
+打开 [就绪检查](http://127.0.0.1:5181/api/health/ready)，应看到 `status` 为 `ready`、`components.scope` 为 `demo_catalog_only`。如更改了端口，请替换地址中的 5181。可以在项目根目录检查服务和最近的启动日志。
+
+```sh
+docker compose -p oria-demo --env-file deploy/.env.demo -f compose.yaml -f compose.demo.yaml ps -a
+docker compose -p oria-demo --env-file deploy/.env.demo -f compose.yaml -f compose.demo.yaml logs --tail 50 init api worker
+```
+
+`init` 是一次性任务，成功退出时状态为 `Exited (0)`。排查问题时优先查看最早报错的服务，分享日志前请隐去个人信息和密钥。
+
+## 代码导读
+
+| 想了解什么 | 从这里开始 |
+| --- | --- |
+| 本地数据库、样例和启动顺序 | [Compose 配置](compose.demo.yaml) · [初始化](scripts/demo/seed.py) · [配件目录](scripts/demo/catalog.py) |
+| 对话接入、任务执行与流式反馈 | [FastAPI](app/main.py) · [Worker](app/worker.py) · [前端](frontend/src/) |
+| Agent 如何调用工具、派发只读专家 | [Agent 运行逻辑](app/application/agents/) · [工具校验](app/application/agents/harness.py) |
+| 预算、锁件、兼容性和最终保存 | [候选筛选](app/infrastructure/persistence/build_candidates.py) · [CP-SAT](app/domain/build_optimizer.py) · [事务保存](app/infrastructure/persistence/build_optimizer.py) |
+| 完整版数据恢复与验收 | [部署和验收](docs/dataset-releases.md) · [安装器](scripts/dataset/install.py) · [数据库与向量恢复](scripts/dataset/restore.py) |
+
+历史文档中的 M7 和 M8 是项目的集成和验收阶段。新用户只需使用根目录启动脚本，无需依次执行两个阶段。
+
+## 发布与许可
+
+自有代码使用 [MIT 许可证](LICENSE)。数据来源、改动和适用条款见[数据说明](DATA-NOTICE.md)。维护者请阅读[如何准备与发布数据集](docs/dataset-releases.md)。
