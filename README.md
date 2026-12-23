@@ -1,248 +1,191 @@
-# Oria · AI 数码选购助手
+![Oria · 下一件数码，我们一起选。桌上摆着主机、显示器、音箱、键盘与耳机。](docs/assets/banner.png)
 
-> 「八千块配台游戏主机，再帮我挑套外设。」<br>
-> 「那这八千块，也包括外设吗？」<br>
-> 「外设另算。」
+<h1 align="center">Oria · AI 数码选购助手</h1>
 
-Oria 从你的使用场景、预算和已有设备出发，帮你挑选合适的数码产品。想保留显卡，把硬盘容量翻倍？接着说就行，Oria 会核对兼容性，算出新方案要多花多少钱。
+<p align="center">
+  <a href="#快速启动"><strong>快速启动</strong></a>　·　<a href="#实机体验">实机体验</a>　·　<a href="#试一次改配">试一次改配</a>　·　<a href="#系统架构">系统架构</a>　·　<a href="#完整数据集">数据与知识库</a>　·　<a href="#品类路线图">品类路线图</a>　·　<a href="docs/installation.md">安装指南</a>
+</p>
 
-**《一张书桌，两套配置》 · 产品概念片 · 1 分 20 秒**　[下载 1080p 原片](https://github.com/SouvenirAa/oria/releases/download/film-v3/Oria-One-Desk-Two-Builds-1080p.mp4)
+Oria 是一款面向多品类的开源数码选购助手，**目前支持主机 DIY**。告诉它你的用途、预算和想保留的旧件。它会核对兼容性和供电，列出新购清单，算清每次改配的差价。
+
+**《一张书桌，两套配置》** · 1 分 20 秒 · [下载 1080p 原片](https://github.com/SouvenirAa/oria/releases/download/film-v3/Oria-One-Desk-Two-Builds-1080p.mp4)
 
 https://github.com/user-attachments/assets/3aeb8d84-1c69-4b1d-9bd1-3ecfdb9f444b
 
-白天剪片，晚上打游戏，1.2 米的书桌上怎么摆下显示器和音箱？从 RTX 5070 升级到 RTX 5070 Ti，为什么还得换机箱？**当前开源版已开放主机 DIY**，可以亲手[试试片中的改配](#试一次改配)，对比两套方案的配件和差价。
+概念片中的显示器、音箱和键盘展示了未来的选购场景。**从 RTX 5070 升级到 5070 Ti** 这段现在就能在[体验版](#快速启动)复现，手动换件无需 API Key。
 
-[快速启动](#快速启动) · [模型与密钥](#接入自己的模型) · [试一次改配](#试一次改配) · [完整数据集](#完整数据集) · [常见问题](#常见问题) · [代码导读](#代码导读)
+## 实机体验
 
-## 一台主机，边聊边配
+> 预算 11,000 元，配一台游戏主机。至少 32 GB 内存、1 TB 固态硬盘和 12 GB 显存。
 
-| 你可以这样说 | Oria 会怎么做 |
+体验版首次启动时，本地求解器用这条需求生成一份八件配置。打开「查看配置」就能逐件检查型号、数量、参考价和安装前需要确认的事项。点击截图可查看高清原图。
+
+[![体验版对话中的配置卡片，八件配件合计 10,825 元](docs/assets/screenshots/chat.jpg)](docs/assets/screenshots/chat.jpg)
+
+| 查看配置 | 试换一张显卡 |
+| :--- | :--- |
+| [![配件清单、报价、锁定和更换按钮](docs/assets/screenshots/build.jpg)](docs/assets/screenshots/build.jpg) | [![可手动选择配件或请助手挑选](docs/assets/screenshots/replacement.jpg)](docs/assets/screenshots/replacement.jpg) [![只换显卡的价格预览，存在明确冲突时无法采用](docs/assets/screenshots/conflict.jpg)](docs/assets/screenshots/conflict.jpg) |
+| 点型号查规格，点锁形按钮保留配件。 | 先看差价和检查结果，再决定是否采用。 |
+
+### 一台主机，边聊边配
+
+| 你接着说 | Oria 怎么处理 |
 | --- | --- |
-| 「平时剪视频，偶尔玩游戏，预算 8,000 元。」 | 梳理用途和预算，追问影响选型的条件，在预算内给出配件清单、参考总价和选择理由。 |
-| 「我有一块旧固态，能继续用吗？」 | 核对型号、接口和主板插槽。旧盘不计入新购金额，但会占用接口并计入功耗。 |
-| 「这张显卡装得进机箱吗？」 | 把显卡长度和机箱限长放在一起比较。遇到需要核实的安装条件，会列出具体待确认项。 |
-| 「显卡留下，其他地方再省五百。」 | 锁定显卡，重新计算其余配件。保存新版本后，随时可以回看上一版，比较价格和配件变化。 |
+| 「我有一块旧固态，能继续用吗？」 | 核对型号、接口和插槽。沿用的硬盘不计入新购金额，仍要占用插槽并计入功耗。 |
+| 「显卡留下，其他地方再省五百。」 | 保留锁定的显卡，在新预算内重选其余配件。条件无法同时满足时说明限制。 |
+| 「主机放在书桌旁，晚上剪片时希望风扇安静些。」 | 你可以把静音要求存成[主机偏好](docs/assets/screenshots/preferences.jpg)，以后按适用范围参考，随时能修改或暂停。 |
+
+## 试一次改配
+
+### 只差 12 毫米，为什么不能只换显卡？
+
+原机箱安钛克 AX61 ELITE 的显卡限长是 **320 mm**。体验目录里的三款 RTX 5070 Ti 分别长 332、340、357 mm。即使把预算提高到 14,000 元，最短的一张也装不进原机箱。
+
+![同一比例的显卡长度对比。原卡余量 70 mm，新卡在旧机箱中超出 12 mm，换用 FRAME 4000D 后余量 98 mm。](docs/assets/compatibility.svg)
+
+允许更换机箱后，选用限长 430 mm 的美商海盗船 FRAME 4000D。处理器、主板、内存、固态硬盘、电源和散热器的型号及价格都保留。
+
+| 项目 | 初始方案 | 升级方案 | 差价 |
+| --- | --- | --- | ---: |
+| 显卡 | 映众 RTX 5070 12GB · ¥5,549 | 索泰 RTX 5070 Ti 16GB · ¥7,999 | +¥2,450 |
+| 机箱 | AX61 ELITE · ¥169 | FRAME 4000D · ¥599 | +¥430 |
+| 其余六件 | ¥5,107 | ¥5,107 | ¥0 |
+| **整机参考价** | **¥10,825** | **¥13,705** | **+¥2,880** |
+
+[![比较版本 1 与版本 3，参考总价从 10,825 元变为 13,705 元，差额 2,880 元](docs/assets/screenshots/comparison.jpg)](docs/assets/screenshots/comparison.jpg)
+
+手动改配每次换一件。版本 2 只换了机箱，版本 3 再换显卡。以上金额来自体验目录的历史参考报价，购买前请核实具体型号、安装条件和当前售价。
+
+<details>
+<summary><strong>无需 Key，跟着截图手动改配</strong></summary>
+
+1. [启动体验版](#快速启动)，在侧栏打开「体验示例 · 11000 元 RTX 5070 游戏主机」，点击「查看配置」。
+2. 在 GPU 行点击「更换配件」→「自己选择配件」，选择带有 `Zotac GAMING AMP Extreme INFINITY` 的 RTX 5070 Ti，点击「选择并核对」。看到[冲突提示](docs/assets/screenshots/conflict.jpg)后返回配置。
+3. 在 PCCase 行选择 `Corsair FRAME 4000D`。此时总价 11,255 元，超过原预算 255 元。在「新预算」中填入 `14000`，点击「按新预算核对」。阅读并保留待确认事项，确认采用。
+
+   [![先换机箱，整机超出预算 255 元，可按新预算核对](docs/assets/screenshots/budget.jpg)](docs/assets/screenshots/budget.jpg)
+
+4. 打开刚生成的版本 2，按同样方式换成第 2 步的显卡。保存后打开版本 3 的「比较版本」，选择版本 1 和版本 3，核对差额。
+
+「变更配件」可能包含型号与价格相同的条目。对照两侧明细，这次只有显卡和机箱换了型号。
+
+[查看显卡档案](docs/assets/screenshots/gpu-ti.jpg) · [查看机箱档案](docs/assets/screenshots/case-new.jpg) · [查看升级后的配置](docs/assets/screenshots/upgraded.jpg)
+
+</details>
+
+<details>
+<summary><strong>接入对话模型，让助手改配</strong></summary>
+
+[接好模型](#接入自己的模型)后打开预置方案，在同一会话依次发送下面两条消息。
+
+> 整机预算提高到 14000 元，显卡换成 RTX 5070 Ti 16GB，其他配件全部保留。
+
+> 允许一起换机箱，其他六件保持不变。按刚才的预算保存新版本。
+
+也可以[新建对话从第一步开始](docs/installation.md#试一次改配)。模型、目录和初始配置不同，候选方案也可能不同。
+
+</details>
+
+## 系统架构
+
+**模型负责理解、追问与解释，程序负责计算和校验。** 对话里说的「沿用旧硬盘」「只换显卡」会变成求解时需要满足的条件。保存前，后端再次核对需求版本、锁定项和报价。
+
+![Oria 分层架构。React 与 FastAPI 负责交互，Agent 和 Worker 编排工具，主机求解使用独立的硬件规则，其他品类仍在规划。](docs/assets/architecture.svg)
 
 ### 一份方案是怎样算出来的
 
-大模型负责理解你的描述、追问和解释。商品目录提供价格与规格，知识库用于回查厂商手册和兼容清单。后端用兼容规则与 **OR-Tools CP-SAT** 求解整套组合，保存前重新核对最新需求、配件和价格。
+![主机对话推荐流程，从澄清需求、检索、CP-SAT 求解、独立终检到模型审阅与版本保存](docs/assets/recommendation.svg)
 
-体验版的安钛克 AX61 ELITE 机箱允许安装最长 **320 mm** 的显卡。原配的映众 RTX 5070 长 250 mm，能装下。换成 332 mm 的索泰 RTX 5070 Ti 就超出了 **12 mm**。试试下面的[改配示例](#试一次改配)，看看放开机箱限制后，系统会保留哪些配件。
+整机求解使用 **OR-Tools CP-SAT**。约束只对本次候选和已知条件成立。明确不兼容的组合会被排除，仍待核实的 BIOS、接口或安装要求会留在配置中。
+
+[架构与技术选型](docs/architecture.md) · [检索与原文依据](docs/architecture.md#商品与知识检索) · [代码导读](#代码导读)
+
+## 完整数据集
+
+[dataset-v1](https://github.com/SouvenirAa/oria/releases/tag/dataset-v1) 来自 2026 年 11 月 6 日的运行快照，包含商品规格、配图、性能数据、历史参考价及估价。
+
+| 硬件商品 | 知识文档 | 知识片段 | 预计算向量 |
+| ---: | ---: | ---: | ---: |
+| **29,762** | **687** | **19,553** | **49,315** |
+
+完整版可以回查厂商资料。例如，问「DDR5 内存能插在 DDR4 主板上吗？」时，可以从回答打开引用，核对厂商对插槽和电气兼容性的说明。
+
+<details>
+<summary>查看知识问答与原文回查截图</summary>
+
+| 带来源的回答 | 打开 Micron 引用 |
+| --- | --- |
+| ![DDR5 和 DDR4 兼容性问答及三条资料来源](docs/assets/screenshots/knowledge-answer.png) | ![Micron DDR5 常见问题的原文引用与查看原件入口](docs/assets/screenshots/knowledge-source.png) |
+
+这两张截图来自此前已加载知识库的集成测试。体验版只带精选配件目录。
+
+</details>
+
+[下载与导入数据](docs/installation.md#完整数据集) · [文件清单与校验值](scripts/dataset/manifest.json) · [来源及使用条款](DATA-NOTICE.md)
+
+## 品类路线图
+
+> 「八千块配台游戏主机，再帮我挑套外设。」<br>
+> 「这八千块，也包括外设吗？」<br>
+> 「外设另算。」
+
+Oria 的设计目标是让不同选购任务共用一段对话。主机和外设可以分别限价，也可以在同一个总预算下分配额度。每个品类都需要自己的商品数据、专业规则和验证用例。
+
+| 品类 | 重点考虑 | 开放状态 |
+| --- | --- | --- |
+| 主机 DIY | 新购与升级、整机兼容、供电和预算优化 | **已开放** |
+| 显示器 | 尺寸、分辨率、刷新率与输出接口 | 规划中 |
+| 耳机 | 佩戴、连接、降噪和使用场景 | 规划中 |
+| 音箱 | 桌面空间、输入接口、功放与摆位 | 规划中 |
+| 客制化键盘 | 配列、轴座、键帽和装配结构 | 规划中 |
 
 ## 快速启动
 
-准备好运行 Linux 容器的 Docker Desktop，或 Docker Engine 和支持 `docker compose up --wait` 的 Compose 插件。第一次构建需要联网下载镜像和依赖。本机无需另装 Python、Node.js、PostgreSQL 或向量数据库。
-
-先克隆仓库，进入项目根目录。
+准备好能运行 Linux 容器的 Docker Desktop，或 Docker Engine 和支持 `docker compose up --wait` 的 Compose 插件。首次构建需要联网。
 
 ```sh
 git clone https://github.com/SouvenirAa/oria.git
 cd oria
 ```
 
-两种安装共用启动脚本，各自保存配置和数据库。**安装和导入数据都无需 API Key**。想对话配机，接入一个对话模型即可。完整版若要同时启用向量召回和精排，还需配置 [Embedding 和 Rerank](#完整版可选的在线检索)。
+**体验版 · [打开 5181](http://127.0.0.1:5181/)**
 
-| 安装方式 | Windows PowerShell | macOS / Linux | 本机入口 |
-| --- | --- | --- | --- |
-| 体验版 · 56 款配件和 RTX 50 系配机示例 | `.\start.ps1` | `sh start.sh` | [5181](http://127.0.0.1:5181/) |
-| 完整版 · 29,762 款配件、知识库和两套向量索引 | `.\start.ps1 -Full` | `sh start.sh full` | [5182](http://127.0.0.1:5182/) |
+- Windows PowerShell　`.\start.ps1`
+- macOS / Linux　`sh start.sh`
 
-完整版需要 Docker Compose 2.24.4 或更新版本，使用 [dataset-v1](https://github.com/SouvenirAa/oria/releases/tag/dataset-v1) 数据包。使用 ZIP 源码、Fork 或本机分卷，请看[完整数据集](#完整数据集)。
+首次体验推荐这个版本。内含 8 类 56 款配件。看到 `Oria is ready` 后打开入口，即可用预置方案[试一次改配](#试一次改配)。
 
-### 快速体验
+**完整版 · [打开 5182](http://127.0.0.1:5182/)**
 
-**Windows · PowerShell**
+- Windows PowerShell　`.\start.ps1 -Full`
+- macOS / Linux　`sh start.sh full`
 
-```powershell
-.\start.ps1
-```
+包含完整目录与知识库，无预置对话。需要 Compose 2.24.4 或以上，首次下载约 4.68 GiB，建议预留 20 GiB。
 
-**macOS / Linux**
+### 接入自己的模型
 
-```sh
-sh start.sh
-```
-
-终端显示 `Oria is ready` 后，打开 **[http://127.0.0.1:5181](http://127.0.0.1:5181/)**。在侧栏选择「体验示例 · 11000 元 RTX 5070 游戏主机」，查看配置清单、价格和需要核实的条件。安装过程不调用外部模型。
-
-体验库从完整数据集精选 **8 类 56 款配件**，包括 Ryzen 9000 系处理器、B850 / X870 / X870E 主板和 9 款 RTX 50 系显卡。型号、规格、配图和**完整库记录的历史参考报价**随源码提供，保留了报价来源和采集时间。部分型号共用系列配图，购买前请核实具体版本、兼容性和当前售价。
-
-商品检索支持型号精确匹配、结构化筛选和 BM25。体验版不含厂商手册索引，无需配置 Embedding、精排或 Langfuse。
-
-已有体验库更新代码后，重新运行启动命令即可添加新版示例。旧方案保留在历史记录中，旧的虚构型号退出选配目录。请在新的 RTX 5070 示例中尝试改配。
-
-## 完整数据集
-
-首次启动完整版时，安装器优先从 [GitHub Releases](https://github.com/SouvenirAa/oria/releases/tag/dataset-v1) 下载四个 ZIP，共约 **4.68 GiB**。下载失败或校验不通过时自动尝试[魔搭数据集](https://modelscope.cn/datasets/souvenirA/oria-dataset)。两个来源使用相同的[文件清单与 SHA-256](scripts/dataset/manifest.json)，只需下载一份。建议 Docker 存储位置预留至少 20 GiB 空间。
-
-校验通过后，安装器创建独立 PostgreSQL 数据库并导入 46 张表的业务数据，恢复商品图片、687 份知识文档和 19,553 个知识片段，向 Qdrant 写入 49,315 个已有向量。首次安装耗时取决于网速和磁盘速度，可另开终端运行 `docker logs -f oria-full-init-1` 查看进度。
-
-终端显示就绪后访问 [完整版](http://127.0.0.1:5182/)，可以直接[查询 Ryzen 5 8500G](http://127.0.0.1:5182/api/v1/products/resolve?query=Ryzen%205%208500G)。首次安装只有本机账户，没有预置对话。可以在[就绪接口](http://127.0.0.1:5182/api/health/ready)查看 `status` 和已发布的知识索引。价格来自历史快照，含估价。
-
-**下载 ZIP 源码后可直接启动**。脚本优先识别 Git 的 `origin`，未识别到 GitHub 仓库时使用 `SouvenirAa/oria`。如果使用 Fork，可将下方的 `OWNER/REPO` 换为发布了同一套分卷的仓库。
-
-```powershell
-.\start.ps1 -Full -Repository OWNER/REPO
-```
-
-```sh
-ORIA_DATASET_REPO=OWNER/REPO sh start.sh full
-```
-
-**已有本机分卷时**，把四个 ZIP 放进同一目录，保留原文件名，无需解压。以下命令从本机读取数据，构建镜像仍可能联网。
-
-```powershell
-.\start.ps1 -Full -DatasetDir 'D:\Downloads\dataset-v1'
-```
-
-```sh
-ORIA_DATASET_DIR="$HOME/Downloads/dataset-v1" sh start.sh full
-```
-
-下载中断可重跑原命令。校验失败时按日志重新获取对应分卷。安装成功后再用 `.\start.ps1 -Full` 或 `sh start.sh full` 启动，无需保留本机 ZIP 或重复下载。停止用 `.\start.ps1 -Full -Stop` 或 `sh start.sh full stop`。遇到数据库已存在其他数据或版本不一致时，安装器会停止，保留原有数据。
-
-## 接入自己的模型
-
-**安装版本决定本机有哪些数据，模型配置决定可以使用哪些在线能力。** 完整版只填 DeepSeek Key 就能对话配机，此时检索使用结构化条件和 BM25 关键词匹配。
-
-| 想体验什么 | 适用版本 | 需要配置什么 |
-| --- | --- | --- |
-| 浏览商品、核对规格，体验版还可查看预置方案 | 体验版、完整版 | 无需 Key |
-| 对话、澄清需求、生成和修改配置 | 体验版、完整版 | DeepSeek Key 或一个兼容的对话模型 |
-| 对话配机，同时启用向量召回和多语言精排 | 完整版 | 对话模型、Embedding、Rerank 三项服务的密钥，并开启在线检索 |
-
-模型请求会发送至所选服务商，验证接口和后续聊天可能产生费用。一次配机对话可能包含多次请求。
-
-### 对话配机 · 使用 DeepSeek
-
-首次启动时脚本会自动创建配置文件并生成独立的数据库密码、访问令牌和加密密钥。**无需手动复制模板**，空模板会缺少这些凭据。
-
-| 版本 | 查看变量说明 | 在本机编辑 |
-| --- | --- | --- |
-| 体验版 | [体验版模板](deploy/.env.demo.example) | `deploy/.env.demo` |
-| 完整版 | [完整版模板](deploy/.env.full.example) | `deploy/.env.full` |
-
-1. 先按[快速启动](#快速启动)运行一次对应版本，再打开上表右栏的本机文件。
-2. 两版共用相同的变量名。找到第一行 `ORIA_DEMO_DEEPSEEK_KEY=`，在等号后填入自己的 Key，其余行保留。
-3. 保存后再次运行上面的启动命令，刷新网页，在输入框旁确认已选中 `deepseek-flash`。
-
-使用 [DeepSeek 开放平台](https://platform.deepseek.com/) 的 API Key。脚本固定使用官方接口。启动检查只验证本地配置是否加载，密钥是否有效、余额是否充足要以实际调用为准。
-
-### 对话配机 · 在网页里添加其他兼容模型
-
-1. 点击输入框旁的模型名称，选择 **模型管理 → 添加模型 → 自定义接入**。
-2. 输入网关名称、服务地址和 Key。地址需为公网 HTTPS 地址，使用默认 443 端口，例如 `https://provider.example/v1`。系统会追加 `/chat/completions`。
-3. 选择或填入实际 API 模型 ID，核对上下文窗口和回复预留，点击「连接并添加」。模型需支持 OpenAI Chat Completions 兼容的流式输出、JSON 响应和工具调用。
-4. 连接验证通过后，回到输入框旁的模型菜单，选择新模型即可对话，无需重启。
-
-网页添加的密钥由后端加密保存。请将对应的 `deploy/.env.demo` 或 `deploy/.env.full` 与本机数据卷一起妥善保管，重建此文件会导致旧数据库密码与模型加密密钥不匹配。请勿提交、分享该文件或粘贴完整的 Compose 配置输出。
+安装和浏览无需 Key。对话配机可通过启动脚本创建的配置文件接入 DeepSeek，或在网页的「模型管理」里添加兼容模型。请求会发送给所选服务商，验证和对话可能产生费用。[查看接入步骤](docs/installation.md#接入自己的模型)
 
 ### 完整版可选的在线检索
 
-完整数据包已包含商品和知识片段的向量。检索时，Embedding 模型还需把**新问题**转换成同一向量空间里的查询向量，Rerank 模型再根据问题和候选原文重新排序。这两项在线调用默认关闭。
+只接入对话模型时，系统使用结构化检索和 BM25 关键词匹配。需要向量召回和多语言精排时，再[配置 Embedding 与 Rerank](docs/installation.md#完整版可选的在线检索)。这两项服务默认关闭。
 
-使用 DeepSeek 的用户可打开 `deploy/.env.full`，找到并修改下面四行。**保留文件里的数据库密码、访问令牌和加密密钥**。如果已经在网页里连接了其他对话模型，第一行可以留空。
+### 常见问题
 
-```dotenv
-ORIA_DEMO_DEEPSEEK_KEY=你的DeepSeek密钥
-ORIA_FULL_RETRIEVAL_CALLS=1
-ORIA_FULL_EMBEDDING_KEY=你的查询向量服务密钥
-ORIA_FULL_RERANK_KEY=你的精排服务密钥
-```
+两版都使用本机单用户入口，请勿代理到公网。请保留启动脚本生成的配置文件，切勿分享或提交其中的密钥。
 
-- `ORIA_FULL_EMBEDDING_KEY` 对应 `maas.qianwenaiapi.com` 上的 `qwen3.7-text-embedding`，1024 维。
-- `ORIA_FULL_RERANK_KEY` 对应 `dashscope.aliyuncs.com` 上的 `qwen3-rerank`。两项均与聊天密钥分开。
-
-保存后重新运行 `.\start.ps1 -Full` 或 `sh start.sh full`。请确认每个密钥适用于对应的服务地址和模型。在线检索会产生相应的服务费用。
-
-## 试一次改配
-
-接好对话模型后，可以直接打开预置方案，也可以新建对话，先发送以下需求。
-
-> 预算 11000 元，配一台游戏主机。至少 32 GB 内存、1 TB 固态硬盘和 12 GB 显存。请按目录参考价生成并保存一套方案。
-
-在同一会话里，先试试只换显卡。
-
-> 整机预算提高到 14000 元，显卡换成 RTX 5070 Ti 16GB，其他配件全部保留。
-
-体验目录中的三款 RTX 5070 Ti 分别长 332、340、357 mm，原机箱均装不下。保留原机箱时没有可行方案。接着放开机箱限制。
-
-> 允许一起换机箱，其他六件保持不变。按刚才的预算保存新版本。
-
-这次用体验库的参考报价测试，求解器保存了以下两个版本。可在版本对比里核对变更和待确认的安装条件。
-
-| 配置 | 显卡 | 机箱 | 整机参考总价 |
-| --- | --- | --- | ---: |
-| 首次配机 | 映众 RTX 5070 12GB，250 mm | 安钛克 AX61 ELITE，限长 320 mm | 10,825 元 |
-| 允许换机箱后 | 索泰 RTX 5070 Ti 16GB，332 mm | 美商海盗船 FRAME 4000D，限长 430 mm | 13,705 元 |
-
-两版的处理器、主板、内存、固态硬盘、电源和散热器保持不变。增加的 2,880 元中，显卡占 2,450 元，机箱占 430 元。
-
-## 启动脚本做了什么
-
-```mermaid
-flowchart LR
-    UI[浏览器] -->|127.0.0.1| Web[Nginx + React]
-    Web -->|HTTP / SSE| API[FastAPI]
-    API --> PG[(PostgreSQL)]
-    API --> Redis[(Redis)]
-    Redis -->|唤醒| Worker[Worker]
-    Worker --> PG
-    API -->|意图路由| LLM[用户配置的模型]
-    Worker -->|ReAct 主控| LLM
-    Worker --> Tools[工具校验与商品检索]
-    Tools --> Solver[兼容规则与 CP-SAT]
-    Solver -->|终检与版本保存| PG
-```
-
-脚本以 `oria-demo` 为独立 Compose 项目，生成本地凭据，启动 PostgreSQL、Redis 和 Qdrant，执行 Alembic 迁移。初始化程序写入演示目录、求解策略和本地账户，用实际求解器生成示例。API 就绪后启动 Worker 和前端代理。Qdrant 在体验版中随基础服务启动，未载入正式索引。
-
-数据库和业务文件保存在该项目自己的 Docker 命名卷里。重复运行同一启动命令会复用已有数据。体验版使用本机单用户自动登录，访问入口仅绑定回环地址，适合个人电脑，请勿将此入口代理到公网。
-
-### 体验版停止和恢复
-
-| 操作 | Windows PowerShell | macOS / Linux |
-| --- | --- | --- |
-| 停止并保留数据 | `.\start.ps1 -Stop` | `sh start.sh stop` |
-| 恢复或更新配置 | `.\start.ps1` | `sh start.sh` |
-
-## 常见问题
-
-**启动时提示 Docker 无法连接**
-
-先启动 Docker Desktop，等 `docker info` 能显示服务端信息后重试。若构建时下载失败，检查 Docker Hub、PyPI 和 npm 的网络连通性。
-
-**5181 端口已被占用**
-
-在 PowerShell 执行 `$env:ORIA_DEMO_PORT = '5183'` 后再运行 `.\start.ps1`。macOS / Linux 执行 `ORIA_DEMO_PORT=5183 sh start.sh`。访问终端最后打印的地址。
-
-**页面能打开，但模型显示不可用**
-
-先按上面的说明接入模型。体验版不会读取开发用的根目录 `.env` 或历史验收用的 `deploy/.env.m8`。修改本机配置文件后重新执行启动命令，网页添加模型后需手动选中。
-
-**怎样确认服务和数据是否正常**
-
-打开 [就绪检查](http://127.0.0.1:5181/api/health/ready)，应看到 `status` 为 `ready`、`components.scope` 为 `demo_catalog_only`。如更改了端口，请替换地址中的 5181。可以在项目根目录检查服务和最近的启动日志。
-
-```sh
-docker compose -p oria-demo --env-file deploy/.env.demo -f compose.yaml -f compose.demo.yaml ps -a
-docker compose -p oria-demo --env-file deploy/.env.demo -f compose.yaml -f compose.demo.yaml logs --tail 50 init api worker
-```
-
-`init` 是一次性任务，成功退出时状态为 `Exited (0)`。排查问题时优先查看最早报错的服务，分享日志前请隐去个人信息和密钥。
+[停止与恢复](docs/installation.md#体验版停止和恢复) · [离线分卷与 Fork](docs/installation.md#完整数据集) · [端口、模型和日志排查](docs/installation.md#常见问题)
 
 ## 代码导读
 
 | 想了解什么 | 从这里开始 |
 | --- | --- |
-| 本地数据库、样例和启动顺序 | [Compose 配置](compose.demo.yaml) · [初始化](scripts/demo/seed.py) · [配件目录](scripts/demo/catalog.json) |
-| 对话接入、任务执行与流式反馈 | [FastAPI](app/main.py) · [Worker](app/worker.py) · [前端](frontend/src/) |
-| Agent 如何调用工具、派发只读专家 | [Agent 运行逻辑](app/application/agents/) · [工具校验](app/application/agents/harness.py) |
-| 预算、锁件、兼容性和最终保存 | [候选筛选](app/infrastructure/persistence/build_candidates.py) · [CP-SAT](app/domain/build_optimizer.py) · [事务保存](app/infrastructure/persistence/build_optimizer.py) |
-| 完整版数据恢复与验收 | [部署和验收](docs/dataset-releases.md) · [安装器](scripts/dataset/install.py) · [数据库与向量恢复](scripts/dataset/restore.py) |
-
-历史文档中的 M7 和 M8 是项目的集成和验收阶段。新用户只需使用根目录启动脚本，无需依次执行两个阶段。
+| 如何从消息建立任务、管理预算 | [对话路由](app/domain/turn_routing.py) · [多任务与预算](app/infrastructure/persistence/multitask.py) |
+| Agent 如何调用工具 | [主控与专家](app/application/agents/) · [工具校验](app/application/agents/harness.py) · [候选审阅](app/application/agents/write_tools.py) |
+| 一套配置如何算出、复核和保存 | [候选筛选](app/infrastructure/persistence/build_candidates.py) · [整机求解](app/domain/build_optimizer.py) · [终检](app/domain/build_finalization.py) · [事务保存](app/infrastructure/persistence/build_optimizer.py) |
+| 界面如何手动换件 | [配件选择](frontend/src/ReplacementDialog.tsx) · [预览与采用](app/application/services/result_actions.py) · [版本比较](frontend/src/VersionPanels.tsx) |
+| 如何参与开发 | [运行与验证](docs/architecture.md#开发与验证) · [反馈问题](https://github.com/SouvenirAa/oria/issues) · [数据集发布](docs/dataset-releases.md) |
 
 ## 发布与许可
 
-自有代码使用 [MIT 许可证](LICENSE)。数据来源、改动和适用条款见[数据说明](DATA-NOTICE.md)。维护者请阅读[如何准备与发布数据集](docs/dataset-releases.md)。
+Oria 自有代码采用 [MIT 许可证](LICENSE)。感谢 [BuildCores OpenDB](https://github.com/buildcores/buildcores-open-db) 及相关资料提供者。第三方数据、图片和文档按[各自的许可与使用条款](DATA-NOTICE.md)使用。

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1120" height="406" viewBox="0 0 1120 406" role="img" aria-labelledby="title desc" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" fill="#211d3e">
+  <title id="title">同一张 332 mm 显卡，两个机箱</title>
+  <desc id="desc">安钛克 AX61 ELITE 的限长是 320 毫米。250 毫米的原卡可以安装，332 毫米的新卡超长 12 毫米。换用限长 430 毫米的 FRAME 4000D 后余量为 98 毫米。</desc>
+  <rect width="1120" height="406" rx="24" fill="#f7f6fc"/>
+  <defs>
+    <linearGradient id="case" x2="1" y2=".5"><stop stop-color="#383356"/><stop offset="1" stop-color="#53438d"/></linearGradient>
+    <pattern id="over" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><rect width="8" height="8" fill="#fed4d3"/><path d="M0 0v8" stroke="#d33849" stroke-width="5"/></pattern>
+    <pattern id="gap" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><rect width="9" height="9" fill="#e1f6ee"/><path d="M0 0v9" stroke="#96d2bd" stroke-width="4"/></pattern>
+    <path id="blade" d="M-3-6Q-10-14-4-22Q3-24 9-21Q1-17 2-6Z"/>
+    <g id="fan">
+      <circle r="26" fill="#282246" stroke="#aba4d8" stroke-width="1.5"/>
+      <g fill="#8881b4"><use xlink:href="#blade" transform="rotate(0)"/><use xlink:href="#blade" transform="rotate(40)"/><use xlink:href="#blade" transform="rotate(80)"/><use xlink:href="#blade" transform="rotate(120)"/><use xlink:href="#blade" transform="rotate(160)"/><use xlink:href="#blade" transform="rotate(200)"/><use xlink:href="#blade" transform="rotate(240)"/><use xlink:href="#blade" transform="rotate(280)"/><use xlink:href="#blade" transform="rotate(320)"/></g>
+      <circle r="6.5" fill="#d9d4fe"/>
+    </g>
+  </defs>
+  <g font-size="17" font-weight="600" fill="#625d7b">
+    <text x="30" y="31">显卡与机箱</text><text x="268" y="31">显卡长度与机箱空间 · 等比例</text><text x="909" y="31">安装余量</text>
+  </g>
+  <path d="M30 156H1090M30 278H1090" stroke="#e2e0ec" stroke-width="1.5"/>
+  <g transform="translate(0 95)">
+    <text x="30" y="-3" font-size="23" font-weight="700">映众 RTX 5070</text>
+    <text x="30" y="29" font-size="19" fill="#5b5876">AX61 ELITE</text>
+    <g transform="translate(268 0)">
+      <rect width="448" y="-43" height="86" rx="9" fill="#fff" stroke="#aaa6bd" stroke-width="2"/>
+      <path d="M0 -40v80" stroke="#716b95" stroke-width="4"/>
+      <g fill="url(#case)"><path d="M0 -32H340l10 10v44l-10 10H0Z"/></g>
+      <path d="M10 -28H333M10 28H333" stroke="#aea5ef" stroke-width="1.4" opacity=".6"/>
+      <use xlink:href="#fan" x="58"/><use xlink:href="#fan" x="155"/>
+      <text x="328" y="9" font-size="25" text-anchor="end" fill="#fff" font-weight="700">250 mm</text>
+      <rect x="350" width="98" y="-31" height="62" fill="url(#gap)"/>
+      <path d="M448 -48v96" stroke="#08745f" stroke-width="3" stroke-dasharray="6 3"/>
+    </g>
+    <text x="909" y="-3" font-size="25" font-weight="700" fill="#08745f">余量 70 mm</text>
+    <text x="909" y="30" font-size="20" fill="#575570">限长 320 mm</text>
+  </g>
+  <g transform="translate(0 217)">
+    <text x="30" y="-3" font-size="23" font-weight="700">索泰 RTX 5070 Ti</text>
+    <text x="30" y="29" font-size="19" fill="#5b5876">AX61 ELITE</text>
+    <g transform="translate(268 0)">
+      <rect width="448" y="-43" height="86" rx="9" fill="#fff" stroke="#aaa6bd" stroke-width="2"/>
+      <path d="M0 -40v80" stroke="#716b95" stroke-width="4"/>
+      <g fill="url(#case)"><path d="M0 -32H454.79999999999995l10 10v44l-10 10H0Z"/></g>
+      <path d="M10 -28H447.79999999999995M10 28H447.79999999999995" stroke="#aea5ef" stroke-width="1.4" opacity=".6"/>
+      <use xlink:href="#fan" x="58"/><use xlink:href="#fan" x="150"/><use xlink:href="#fan" x="242"/>
+      <text x="442.79999999999995" y="9" font-size="25" text-anchor="end" fill="#fff" font-weight="700">332 mm</text>
+      <rect x="448" width="16.799999999999955" y="-31" height="62" fill="url(#over)"/>
+      <path d="M448 -48v96" stroke="#b53234" stroke-width="3" stroke-dasharray="6 3"/>
+    </g>
+    <text x="909" y="-3" font-size="25" font-weight="700" fill="#b53234">超出 12 mm</text>
+    <text x="909" y="30" font-size="20" fill="#575570">限长 320 mm</text>
+  </g>
+  <g transform="translate(0 339)">
+    <text x="30" y="-3" font-size="23" font-weight="700">索泰 RTX 5070 Ti</text>
+    <text x="30" y="29" font-size="19" fill="#5b5876">FRAME 4000D</text>
+    <g transform="translate(268 0)">
+      <rect width="602" y="-43" height="86" rx="9" fill="#fff" stroke="#aaa6bd" stroke-width="2"/>
+      <path d="M0 -40v80" stroke="#716b95" stroke-width="4"/>
+      <g fill="url(#case)"><path d="M0 -32H454.79999999999995l10 10v44l-10 10H0Z"/></g>
+      <path d="M10 -28H447.79999999999995M10 28H447.79999999999995" stroke="#aea5ef" stroke-width="1.4" opacity=".6"/>
+      <use xlink:href="#fan" x="58"/><use xlink:href="#fan" x="150"/><use xlink:href="#fan" x="242"/>
+      <text x="442.79999999999995" y="9" font-size="25" text-anchor="end" fill="#fff" font-weight="700">332 mm</text>
+      <rect x="464.79999999999995" width="137.20000000000005" y="-31" height="62" fill="url(#gap)"/>
+      <path d="M602 -48v96" stroke="#08745f" stroke-width="3" stroke-dasharray="6 3"/>
+    </g>
+    <text x="909" y="-3" font-size="25" font-weight="700" fill="#08745f">余量 98 mm</text>
+    <text x="909" y="30" font-size="20" fill="#575570">限长 430 mm</text>
+  </g>
+</svg>

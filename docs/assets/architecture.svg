@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1120" height="665" viewBox="0 0 1120 665" role="img" aria-labelledby="title desc" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" fill="#211d3e">
+  <title id="title">Oria 系统架构</title>
+  <desc id="desc">React 通过 HTTP 和 SSE 连接 FastAPI。Worker 执行任务，AgentScope 协调工具。共享需求预算与检索能力。主机 DIY 已开放，其余领域规划中。PostgreSQL 保存业务记录，Redis 负责缓存和唤醒，Qdrant 存放可重建的向量索引。</desc>
+  <rect width="1120" height="665" rx="24" fill="#f7f6fc"/>
+  <defs>
+    <linearGradient id="violet" x2="1" y2=".25"><stop stop-color="#362675"/><stop offset="1" stop-color="#6440c2"/></linearGradient>
+  </defs>
+  <g stroke="#dcd8ed" stroke-width="2" fill="#fff">
+    <rect x="30" y="26" width="408" height="87" rx="16"/>
+    <rect x="682" y="26" width="408" height="87" rx="16"/>
+  </g>
+  <path transform="translate(55 52) scale(1.3)" d="M3 6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H9l-6 4ZM8 9h8M8 13h5" fill="none" stroke="#7051d6" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path transform="translate(708 53) scale(1.3)" d="M3 4h18v6H3zM3 14h18v6H3zM7 7h1M7 17h1M15 7h3M15 17h3" fill="none" stroke="#7051d6" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <g font-size="24" font-weight="700">
+    <text x="104" y="65">React · TypeScript</text>
+    <text x="756" y="65">FastAPI</text>
+  </g>
+  <g font-size="19" fill="#595573">
+    <text x="104" y="92">对话、配置工作区和版本比较</text>
+    <text x="756" y="92">接收请求、返回结果与进度</text>
+    <text x="560" y="60" font-weight="600" text-anchor="middle">HTTP / SSE</text>
+  </g>
+  <path d="M453 78H667m-9-7 9 7-9 7M462 71l-9 7 9 7M887 113v34m-7-8 7 8 7-8" fill="none" stroke="#8a7abc" stroke-width="2.5" stroke-linecap="round"/>
+  <rect x="30" y="152" width="1060" height="112" rx="18" fill="url(#violet)"/>
+  <path d="M370 176v64m362-64v64" stroke="#fff" stroke-opacity=".28"/>
+  <g fill="#fff" font-size="25" font-weight="700">
+    <path transform="translate(57 174) scale(1.3)" d="M10 3Q11 12 19 13Q11 14 10 22Q9 14 1 13Q9 12 10 3ZM19 1v7M15.5 4.5h7M19 18v4M17 20h4" fill="none" stroke="#eee6ff" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="102" y="199">AgentScope · ReAct</text>
+    <path transform="translate(402 174) scale(1.3)" d="M12 2l9 4v5q0 7-9 11-9-4-9-11V6zM8.5 11.5l2.5 2.5 5-5" fill="none" stroke="#eee6ff" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="447" y="199">工具调用校验</text>
+    <path transform="translate(763 174) scale(1.3)" d="M10 5h11M10 12h11M10 19h11M2 5l1.5 1.5L6.5 3M2 12l1.5 1.5 3-3M2 19l1.5 1.5 3-3" fill="none" stroke="#eee6ff" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="810" y="199">Worker</text>
+  </g>
+  <g fill="#f4efff" font-size="20">
+    <text x="57" y="235">理解需求、规划步骤、解释结果</text>
+    <text x="402" y="235">检查参数、权限与执行阶段</text>
+    <text x="763" y="235">领取后台任务、记录执行进度</text>
+  </g>
+  <g stroke="#a499c9" stroke-width="2.5" fill="none">
+    <path d="M560 264v25H165q-10 0-10 10v18M425 289v28M560 289h125q10 0 10 10v18"/>
+    <path d="M695 289h260q10 0 10 10v18" stroke-dasharray="6 6"/>
+  </g>
+  <g transform="translate(30 317)">
+    <rect width="250" height="164" rx="16" fill="#fff" stroke="#dfdbef" stroke-width="2"/>
+    <path transform="translate(19 21) scale(1.16)" d="M10 5h11M10 12h11M10 19h11M2 5l1.5 1.5L6.5 3M2 12l1.5 1.5 3-3M2 19l1.5 1.5 3-3" fill="none" stroke="#6951cd" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="57" y="44" font-size="23" font-weight="700">需求与偏好</text>
+
+    <path d="M20 65h210" stroke="#dfdbee"/>
+    <text x="20" y="101" font-size="20" fill="#4f4967">任务与预算分配<tspan x="20" dy="32">已有件 · 锁定配件</tspan></text>
+  </g>
+  <g transform="translate(300 317)">
+    <rect width="250" height="164" rx="16" fill="#fff" stroke="#dfdbef" stroke-width="2"/>
+    <path transform="translate(19 21) scale(1.16)" d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM15 15l6 6M7 10h6M10 7v6" fill="none" stroke="#6951cd" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="57" y="44" font-size="23" font-weight="700">商品与知识</text>
+
+    <path d="M20 65h210" stroke="#dfdbee"/>
+    <text x="20" y="101" font-size="20" fill="#4f4967">精确型号 · BM25<tspan x="20" dy="32">可选向量检索与精排</tspan></text>
+  </g>
+  <g transform="translate(570 317)">
+    <rect width="250" height="164" rx="16" fill="#ede8ff" stroke="#9a80f5" stroke-width="2"/>
+    <path transform="translate(19 21) scale(1.16)" d="M5 5h14v14H5zM9 9h6v6H9zM9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3" fill="none" stroke="#6951cd" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="57" y="44" font-size="23" font-weight="700">主机 DIY</text>
+    <text x="231" y="43" font-size="17" fill="#5c38c9" text-anchor="end">已开放</text>
+    <path d="M20 65h210" stroke="#dfdbee"/>
+    <text x="20" y="101" font-size="20" fill="#4f4967">兼容性 · 功耗<tspan x="20" dy="32">CP-SAT 整机求解</tspan></text>
+  </g>
+  <g transform="translate(840 317)">
+    <rect width="250" height="164" rx="16" fill="#fff" stroke="#ada6c2" stroke-width="2" stroke-dasharray="7 6"/>
+    <path transform="translate(19 21) scale(1.16)" d="M2 6h20v13H2zM8 22h8M12 19v3M9 12.5h6M12 9.5v6" fill="none" stroke="#79738e" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="57" y="44" font-size="23" font-weight="700">品类扩展</text>
+    <text x="231" y="43" font-size="17" fill="#6f6982" text-anchor="end">规划中</text>
+    <path d="M20 65h210" stroke="#dfdbee"/>
+    <text x="20" y="101" font-size="20" fill="#4f4967">显示器 · 耳机<tspan x="20" dy="32">音箱 · 客制化键盘</tspan></text>
+  </g>
+  <path d="M155 481v15q0 10 10 10h520q10 0 10-10v-15M425 481v25M560 506v23" fill="none" stroke="#a499c9" stroke-width="2.5"/>
+  <g>
+    <rect x="30" y="529" width="1060" height="109" rx="16" fill="#eae7f6"/>
+    <path d="M395 551v66m313-66v66" stroke="#cbc6dc" stroke-width="2"/>
+    <g transform="translate(58 554)">
+      <path transform="translate(0 0) scale(1.23)" d="M3 6a9 3.5 0 1 0 18 0A9 3.5 0 1 0 3 6ZM3 6v12a9 3.5 0 0 0 18 0V6M3 12a9 3.5 0 0 0 18 0" fill="none" stroke="#5e4bb4" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+      <text x="42" y="24" font-size="24" font-weight="700">PostgreSQL</text>
+      <text x="0" y="61" font-size="20" fill="#544f6d">商品、报价、需求与配置版本</text>
+    </g>
+    <g transform="translate(430 554)">
+      <path transform="translate(0 0) scale(1.23)" d="M14 2 3 14h8l-1 8 11-13h-8z" fill="none" stroke="#5e4bb4" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+      <text x="42" y="24" font-size="24" font-weight="700">Redis</text>
+      <text x="0" y="61" font-size="20" fill="#544f6d">缓存与任务唤醒</text>
+    </g>
+    <g transform="translate(741 554)">
+      <path transform="translate(0 0) scale(1.23)" d="M12 2 22 7 12 12 2 7ZM2 12l10 5 10-5M2 17l10 5 10-5" fill="none" stroke="#5e4bb4" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+      <text x="42" y="24" font-size="24" font-weight="700">Qdrant</text>
+      <text x="0" y="61" font-size="20" fill="#544f6d">完整版的商品与知识向量索引</text>
+    </g>
+  </g>
+</svg>

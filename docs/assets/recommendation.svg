@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1120" height="608" viewBox="0 0 1120 608" role="img" aria-labelledby="title desc" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" fill="#211d3e">
+  <title id="title">对话配机与校验流程</title>
+  <desc id="desc">从澄清、召回、求解到终检、审阅和保存。锁定原机箱时在候选范围无解，用户允许换机箱后才按新的条件重新求解。</desc>
+  <rect width="1120" height="608" rx="24" fill="#f7f6fc"/>
+  <defs>
+    <marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path fill="#8374b3" d="M0 0 6 3 0 6Z"/></marker>
+    <marker id="rev" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path fill="#b25335" d="M0 0 6 3 0 6Z"/></marker>
+  </defs>
+  <g fill="none" stroke="#8374b3" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)">
+    <path d="M355 118h38"/><path d="M725 118h38"/>
+    <path d="M930 216v53"/><path d="M765 368h-38"/><path d="M395 368h-38"/>
+  </g>
+  <path d="M808 209v20q0 13-13 13H133q-13 0-13-13v-13" stroke="#b25335" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#rev)" fill="none"/>
+  <rect x="213" y="221" width="502" height="43" rx="11" fill="#fbeee6"/>
+  <text x="464" y="249" font-size="20" fill="#973f29" text-anchor="middle">无解时说明限制，用户同意换机箱后重新求解</text>
+  <text x="955" y="249" font-size="19" fill="#605781">有可行组合</text>
+  <g transform="translate(32 28)">
+    <rect height="180" width="316" rx="16" fill="#eee9ff" stroke="#b9a9f3" stroke-width="2"/>
+    <text x="22" y="47" fill="#623bd0" font-weight="700" font-size="26">01　对话主控</text>
+    <path transform="translate(257 22) scale(1.3)" d="M3 6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H9l-6 4ZM8 9h8M8 13h5" fill="none" stroke="#623bd0" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="22" y="91" font-size="22">确定预算和锁定项</text>
+    <path d="M22 116H294" stroke="#623bd0" stroke-opacity=".18"/>
+    <text x="22" y="153" font-size="19" fill="#623bd0">只换显卡，保留原机箱</text>
+  </g>
+  <g transform="translate(402 28)">
+    <rect height="180" width="316" rx="16" fill="#fff" stroke="#ddd9ec" stroke-width="2"/>
+    <text x="22" y="47" fill="#494260" font-weight="700" font-size="26">02　商品检索</text>
+    <path transform="translate(257 22) scale(1.3)" d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM15 15l6 6M7 10h6M10 7v6" fill="none" stroke="#494260" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="22" y="91" font-size="22">按型号、规格和价格筛选</text>
+    <path d="M22 116H294" stroke="#494260" stroke-opacity=".18"/>
+    <text x="22" y="153" font-size="19" fill="#494260">筛出 3 张 RTX 5070 Ti</text>
+  </g>
+  <g transform="translate(772 28)">
+    <rect height="180" width="316" rx="16" fill="#fff" stroke="#ddd9ec" stroke-width="2"/>
+    <text x="22" y="47" fill="#494260" font-weight="700" font-size="26">03　整机求解</text>
+    <path transform="translate(257 22) scale(1.3)" d="M5 5h14v14H5zM9 9h6v6H9zM9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3" fill="none" stroke="#494260" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="22" y="91" font-size="22">CP-SAT 搜索可行组合</text>
+    <path d="M22 116H294" stroke="#494260" stroke-opacity=".18"/>
+    <text x="22" y="153" font-size="19" fill="#494260">最短显卡也超过机箱限长</text>
+  </g>
+  <g transform="translate(772 278)">
+    <rect height="180" width="316" rx="16" fill="#fff" stroke="#ddd9ec" stroke-width="2"/>
+    <text x="22" y="47" fill="#494260" font-weight="700" font-size="26">04　独立终检</text>
+    <path transform="translate(257 22) scale(1.3)" d="M12 2l9 4v5q0 7-9 11-9-4-9-11V6zM8.5 11.5l2.5 2.5 5-5" fill="none" stroke="#494260" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="22" y="91" font-size="22">复算金额、数量和供电</text>
+    <path d="M22 116H294" stroke="#494260" stroke-opacity=".18"/>
+    <text x="22" y="153" font-size="19" fill="#494260">换箱后重新检查整套配置</text>
+  </g>
+  <g transform="translate(402 278)">
+    <rect height="180" width="316" rx="16" fill="#eee9ff" stroke="#b9a9f3" stroke-width="2"/>
+    <text x="22" y="47" fill="#623bd0" font-weight="700" font-size="26">05　模型审阅</text>
+    <path transform="translate(257 22) scale(1.3)" d="M10 3Q11 12 19 13Q11 14 10 22Q9 14 1 13Q9 12 10 3ZM19 1v7M15.5 4.5h7M19 18v4M17 20h4" fill="none" stroke="#623bd0" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="22" y="91" font-size="22">检查预览并选定候选</text>
+    <path d="M22 116H294" stroke="#623bd0" stroke-opacity=".18"/>
+    <text x="22" y="153" font-size="19" fill="#623bd0">说明换机箱的原因与代价</text>
+  </g>
+  <g transform="translate(32 278)">
+    <rect height="180" width="316" rx="16" fill="#e4f5ed" stroke="#a3d4c5" stroke-width="2"/>
+    <text x="22" y="47" fill="#126456" font-weight="700" font-size="26">06　保存版本</text>
+    <path transform="translate(257 22) scale(1.3)" d="M3 7h18v13H3zM6 3h12M8 12h8M8 16h5" fill="none" stroke="#126456" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="22" y="91" font-size="22">再核需求、报价和候选</text>
+    <path d="M22 116H294" stroke="#126456" stroke-opacity=".18"/>
+    <text x="22" y="153" font-size="19" fill="#126456">生成新版本，保留旧方案</text>
+  </g>
+  <rect x="32" y="488" width="1056" height="94" rx="16" fill="#342961"/>
+  <g fill="#fff" font-size="20">
+    <text x="63" y="526" font-weight="700">已知冲突</text>
+    <text x="63" y="557" fill="#e8e1ff">排除不兼容的组合，不擅自替换锁定的配件。</text>
+    <path d="M546 507v56" stroke="#8e81ba"/>
+    <text x="583" y="526" font-weight="700">必要资料待核实</text>
+    <text x="583" y="557" fill="#e8e1ff">随配置保留安装条件，提醒购买前确认。</text>
+  </g>
+</svg>
