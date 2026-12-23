@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1120" height="665" viewBox="0 0 1120 665" role="img" aria-labelledby="title desc" font-family="'Segoe UI','PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" fill="#211d3e">
   <title id="title">Oria 系统架构</title>
-  <desc id="desc">React 通过 HTTP 和 SSE 连接 FastAPI。Worker 执行任务，AgentScope 协调工具。共享需求预算与检索能力。主机 DIY 已开放，其余领域规划中。PostgreSQL 保存业务记录，Redis 负责缓存和唤醒，Qdrant 存放可重建的向量索引。</desc>
+  <desc id="desc">React 通过 HTTP 和 SSE 连接 FastAPI。Worker 执行任务，AgentScope 协调工具。共享需求预算与检索能力。主机 DIY 已开放，后续可按品类扩展商品数据和选购规则。PostgreSQL 保存业务记录，Redis 负责缓存和唤醒，Qdrant 存放可重建的向量索引。</desc>
   <rect width="1120" height="665" rx="24" fill="#f7f6fc"/>
   <defs>
     <linearGradient id="violet" x2="1" y2=".25"><stop stop-color="#362675"/><stop offset="1" stop-color="#6440c2"/></linearGradient>
@@ -70,7 +70,7 @@
     <text x="57" y="44" font-size="23" font-weight="700">品类扩展</text>
     <text x="231" y="43" font-size="17" fill="#6f6982" text-anchor="end">规划中</text>
     <path d="M20 65h210" stroke="#dfdbee"/>
-    <text x="20" y="101" font-size="20" fill="#4f4967">显示器 · 耳机<tspan x="20" dy="32">音箱 · 客制化键盘</tspan></text>
+    <text x="20" y="101" font-size="20" fill="#4f4967">各品类的商品数据<tspan x="20" dy="32">选购规则与验收用例</tspan></text>
   </g>
   <path d="M155 481v15q0 10 10 10h520q10 0 10-10v-15M425 481v25M560 506v23" fill="none" stroke="#a499c9" stroke-width="2.5"/>
   <g>
